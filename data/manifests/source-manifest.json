@@ -1,0 +1,442 @@
+[
+  {
+    "source_name": "uci_metro_interstate",
+    "source_type": "file",
+    "official_url": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+    "data_url_or_endpoint": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+    "source_version": "UCI dataset 492 archive",
+    "period_or_query_window": "2012 through 2018 per UCI.",
+    "retrieval_utc": "2026-12-16T13:44:44.717680Z",
+    "local_path": "data/local/profile-cache/phase4-20261216-final/metro-interstate.zip",
+    "file_size_bytes": 405547,
+    "raw_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+    "logical_row_count": 48204,
+    "file_count": 1,
+    "schema_fingerprint": "cb987aa0965bc74e95618f6c416495a426a5accab40bd10175728a31a9c18c95",
+    "license_reference": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume#License",
+    "redistribution_status": true,
+    "timezone_status": "UNKNOWN",
+    "geographic_scope": "Westbound I-94 at Minnesota DOT ATR 301 between Minneapolis and Saint Paul.",
+    "business_grain": "Reported hourly westbound traffic count with weather descriptions at ATR 301.",
+    "candidate_business_key": "Dataset-level ATR 301 and westbound plus original hour is a candidate observation key. Weather rows can repeat an hour.",
+    "limitations": [
+      "UCI describes local CST but does not specify DST or offset handling.",
+      "Segment ID and direction columns are absent from the expected schema."
+    ],
+    "acquisition_attempts": [
+      {
+        "attempt": 1,
+        "utc": "2026-12-16T13:44:38.414274Z",
+        "url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+        "parameters": {},
+        "http_status": 200,
+        "final_url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+        "headers": {
+          "Date": "Wed, 16 Dec 2026 13:44:39 GMT"
+        },
+        "retrieval_utc": "2026-12-16T13:44:44.717680Z"
+      }
+    ],
+    "request_parameters": {},
+    "status": "valid",
+    "profile_run_id": "phase4-20261216-replay"
+  },
+  {
+    "source_name": "open_meteo_historical",
+    "source_type": "api",
+    "official_url": "https://open-meteo.com/en/docs/historical-weather-api",
+    "data_url_or_endpoint": "https://archive-api.open-meteo.com/v1/archive",
+    "source_version": "archive v1 ERA5-Land query window",
+    "period_or_query_window": {
+      "latitude": 44.95,
+      "longitude": -93.15,
+      "start_date": "2018-06-01",
+      "end_date": "2018-06-03",
+      "timezone": "GMT",
+      "models": "era5_land",
+      "hourly": "temperature_2m,precipitation"
+    },
+    "retrieval_utc": "2026-12-16T13:44:49.162857Z",
+    "local_path": "data/local/profile-cache/phase4-20261216-final/archive-response.json",
+    "file_size_bytes": 2385,
+    "raw_sha256": "3d333bcb58a96b7514c821eb1fde392cbf3eb0a2fef9acf7fa04b5d74f505322",
+    "logical_row_count": 72,
+    "file_count": 1,
+    "schema_fingerprint": "8dd3904034cb7ca4cf3b8770537f97910e5d58f20e53894ad5d40813977bd1ba",
+    "license_reference": "https://open-meteo.com/en/terms",
+    "redistribution_status": true,
+    "timezone_status": "GMT",
+    "geographic_scope": "Twin Cities comparison point and returned model grid cell.",
+    "business_grain": "One hourly reanalysis grid-cell record per timestamp.",
+    "candidate_business_key": "Model and returned grid point plus UTC hour within the pinned request.",
+    "limitations": [
+      "Historical reanalysis rather than station readings.",
+      "No verified spatial correspondence with ATR 301."
+    ],
+    "acquisition_attempts": [
+      {
+        "attempt": 1,
+        "utc": "2026-12-16T13:44:45.593784Z",
+        "url": "https://archive-api.open-meteo.com/v1/archive",
+        "parameters": {
+          "latitude": 44.95,
+          "longitude": -93.15,
+          "start_date": "2018-06-01",
+          "end_date": "2018-06-03",
+          "timezone": "GMT",
+          "models": "era5_land",
+          "hourly": "temperature_2m,precipitation"
+        },
+        "http_status": 200,
+        "final_url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.95&longitude=-93.15&start_date=2018-06-01&end_date=2018-06-03&timezone=GMT&models=era5_land&hourly=temperature_2m%2Cprecipitation",
+        "headers": {
+          "Date": "Wed, 16 Dec 2026 13:44:47 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Encoding": "deflate"
+        },
+        "retrieval_utc": "2026-12-16T13:44:49.162857Z"
+      }
+    ],
+    "request_parameters": {
+      "latitude": 44.95,
+      "longitude": -93.15,
+      "start_date": "2018-06-01",
+      "end_date": "2018-06-03",
+      "timezone": "GMT",
+      "models": "era5_land",
+      "hourly": "temperature_2m,precipitation"
+    },
+    "status": "valid",
+    "request_identity": "aeb07ec125dfe495582fd4b1ef94427d543191cc469e8a3f527e5da73bd09bd7",
+    "profile_run_id": "phase4-20261216-replay"
+  },
+  {
+    "source_name": "nyc_tlc_trips",
+    "source_type": "parquet",
+    "official_url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "data_url_or_endpoint": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "source_version": "Yellow Taxi 2024-01",
+    "period_or_query_window": "January 2024 nominal release month, with observed timestamp bounds reported separately.",
+    "retrieval_utc": "2026-12-16T13:46:32.254062Z",
+    "local_path": "data/local/profile-cache/phase4-20261216-final/yellow-tripdata-2024-01.parquet",
+    "file_size_bytes": 49961641,
+    "raw_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "logical_row_count": 2964624,
+    "file_count": 1,
+    "schema_fingerprint": "9e0abddd1d08b9477d6163a1f409a7f3442df64622b53e30738814430dfe0537",
+    "license_reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "redistribution_status": "UNKNOWN",
+    "timezone_status": "UNKNOWN",
+    "geographic_scope": "NYC taxi zones and codes, not GPS coordinates.",
+    "business_grain": "One submitted Yellow Taxi trip record.",
+    "candidate_business_key": "Complete source field tuple among rows with vendor, both timestamp and both location IDs. Identical payloads collapse conservatively and may represent separate trips.",
+    "limitations": [
+      "No guaranteed unique trip ID.",
+      "No timezone offset in documented datetime fields.",
+      "Out-of-period and invalid source records must be preserved for quality assessment."
+    ],
+    "acquisition_attempts": [
+      {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+        "utc": "2026-12-16T13:44:49.171337Z",
+        "range": "bytes=0-3",
+        "http_status": 206,
+        "etag": "\"d6ebae95a45f284994e283e2df97c06f-3\"",
+        "size": 49961641
+      },
+      {
+        "range": "bytes=0-2097151",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=2097152-4194303",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=4194304-6291455",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=6291456-8388607",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=8388608-10485759",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=10485760-12582911",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=12582912-14680063",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=14680064-16777215",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=16777216-18874367",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=18874368-20971519",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=20971520-23068671",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=23068672-25165823",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=25165824-27262975",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=27262976-29360127",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=29360128-31457279",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=31457280-33554431",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=33554432-35651583",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=35651584-37748735",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=37748736-39845887",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=39845888-41943039",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=41943040-44040191",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=44040192-46137343",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=46137344-48234495",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 2097152
+      },
+      {
+        "range": "bytes=48234496-49961640",
+        "utc": "2026-12-16T13:44:52.583227Z",
+        "attempt": 1,
+        "http_status": 206,
+        "bytes": 1727145
+      },
+      {
+        "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+        "etag": "\"d6ebae95a45f284994e283e2df97c06f-3\"",
+        "file_size_bytes": 49961641,
+        "retrieval_utc": "2026-12-16T13:46:32.254062Z"
+      }
+    ],
+    "request_parameters": {},
+    "status": "valid",
+    "profile_run_id": "phase4-20261216-replay"
+  },
+  {
+    "source_name": "kitti_object_detection",
+    "source_type": "image_directory",
+    "official_url": "https://www.cvlibs.net/datasets/kitti/eval_object.php",
+    "data_url_or_endpoint": "https://www.cvlibs.net/datasets/kitti/user_login.php",
+    "source_version": "Object Detection Evaluation 2012 training split",
+    "period_or_query_window": "UNKNOWN",
+    "retrieval_utc": "UNKNOWN",
+    "local_path": "data/local/profile/kitti/training",
+    "file_size_bytes": "UNKNOWN",
+    "raw_sha256": "UNKNOWN",
+    "logical_row_count": 0,
+    "file_count": 0,
+    "schema_fingerprint": "b2c0bb55d978268647c4880bd8c0971b4644f033faf82d2f4deea113610b4a1c",
+    "license_reference": "https://www.cvlibs.net/datasets/kitti/#copyright",
+    "redistribution_status": false,
+    "timezone_status": "not_applicable",
+    "geographic_scope": "Karlsruhe area, rural roads and highways at benchmark level.",
+    "business_grain": "One image manifest row per training split image ID.",
+    "candidate_business_key": "Benchmark release, split and image stem.",
+    "limitations": [
+      "Requires user-provided authorized files or instructor approval for an equivalent."
+    ],
+    "acquisition_attempts": [],
+    "request_parameters": {},
+    "status": "blocked",
+    "profile_run_id": "phase4-20261216-replay"
+  },
+  {
+    "source_name": "uci_metro_interstate",
+    "source_type": "file",
+    "official_url": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+    "data_url_or_endpoint": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+    "source_version": "UCI dataset 492 archive",
+    "period_or_query_window": "2012 through 2018 per UCI.",
+    "retrieval_utc": "2026-12-16T13:44:44.717680Z",
+    "local_path": "data/local/profile-cache/phase4-20261216-final/metro-interstate.zip!/Metro_Interstate_Traffic_Volume.csv.gz",
+    "file_size_bytes": 405373,
+    "raw_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+    "logical_row_count": 48204,
+    "file_count": 1,
+    "schema_fingerprint": "cb987aa0965bc74e95618f6c416495a426a5accab40bd10175728a31a9c18c95",
+    "license_reference": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume#License",
+    "redistribution_status": true,
+    "timezone_status": "UNKNOWN",
+    "geographic_scope": "Westbound I-94 at Minnesota DOT ATR 301 between Minneapolis and Saint Paul.",
+    "business_grain": "Reported hourly westbound traffic count with weather descriptions at ATR 301.",
+    "candidate_business_key": "Dataset-level ATR 301 and westbound plus original hour is a candidate observation key. Weather rows can repeat an hour.",
+    "limitations": [
+      "UCI describes local CST but does not specify DST or offset handling.",
+      "Segment ID and direction columns are absent from the expected schema."
+    ],
+    "acquisition_attempts": [
+      {
+        "attempt": 1,
+        "utc": "2026-12-16T13:44:38.414274Z",
+        "url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+        "parameters": {},
+        "http_status": 200,
+        "final_url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+        "headers": {
+          "Date": "Wed, 16 Dec 2026 13:44:39 GMT"
+        },
+        "retrieval_utc": "2026-12-16T13:44:44.717680Z"
+      }
+    ],
+    "request_parameters": {},
+    "status": "valid",
+    "profile_run_id": "phase4-20261216-replay",
+    "artifact_type": "csv_gzip",
+    "path_kind": "virtual archive member"
+  },
+  {
+    "source_name": "uci_metro_interstate",
+    "source_type": "file",
+    "official_url": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+    "data_url_or_endpoint": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+    "source_version": "UCI dataset 492 archive",
+    "period_or_query_window": "2012 through 2018 per UCI.",
+    "retrieval_utc": "2026-12-16T13:44:44.717680Z",
+    "local_path": "data/local/profile-cache/phase4-20261216-final/metro-interstate.zip!/Metro_Interstate_Traffic_Volume.csv",
+    "file_size_bytes": 3237208,
+    "raw_sha256": "749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e",
+    "logical_row_count": 48204,
+    "file_count": 1,
+    "schema_fingerprint": "cb987aa0965bc74e95618f6c416495a426a5accab40bd10175728a31a9c18c95",
+    "license_reference": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume#License",
+    "redistribution_status": true,
+    "timezone_status": "UNKNOWN",
+    "geographic_scope": "Westbound I-94 at Minnesota DOT ATR 301 between Minneapolis and Saint Paul.",
+    "business_grain": "Reported hourly westbound traffic count with weather descriptions at ATR 301.",
+    "candidate_business_key": "Dataset-level ATR 301 and westbound plus original hour is a candidate observation key. Weather rows can repeat an hour.",
+    "limitations": [
+      "UCI describes local CST but does not specify DST or offset handling.",
+      "Segment ID and direction columns are absent from the expected schema."
+    ],
+    "acquisition_attempts": [
+      {
+        "attempt": 1,
+        "utc": "2026-12-16T13:44:38.414274Z",
+        "url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+        "parameters": {},
+        "http_status": 200,
+        "final_url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+        "headers": {
+          "Date": "Wed, 16 Dec 2026 13:44:39 GMT"
+        },
+        "retrieval_utc": "2026-12-16T13:44:44.717680Z"
+      }
+    ],
+    "request_parameters": {},
+    "status": "valid",
+    "profile_run_id": "phase4-20261216-replay",
+    "artifact_type": "csv",
+    "path_kind": "virtual archive member"
+  }
+]

@@ -1,0 +1,95 @@
+Windows-native Phase 1 recheck, 2026-12-14
+
+COMMAND $PSVersionTable
+Name                           Value                                                                                   
+----                           -----                                                                                   
+PSVersion                      5.1.26100.9818                                                                          
+PSEdition                      Desktop                                                                                 
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}                                                                 
+BuildVersion                   10.0.26100.9818                                                                         
+CLRVersion                     4.0.30319.42000                                                                         
+WSManStackVersion              3.0                                                                                     
+PSRemotingProtocolVersion      2.3                                                                                     
+SerializationVersion           1.1.0.1
+POWERSHELL OK
+
+COMMAND Get-Location
+C:\Users\<windows-user>\OneDrive\Desktop\bigdata-final-project
+POWERSHELL OK
+
+COMMAND Get-ComputerInfo -Property WindowsProductName,WindowsVersion,OsBuildNumber,OsArchitecture
+WindowsProductName WindowsVersion OsBuildNumber OsArchitecture
+------------------ -------------- ------------- --------------
+Windows 10 Pro     2009           26300         64-bit
+POWERSHELL OK
+
+COMMAND Workspace path and filesystem
+{"Length":53,"Spaces":false,"NonAscii":false,"OneDrive":true,"Filesystem":"NTFS","GitMarker":false}
+POWERSHELL OK
+
+COMMAND wsl --status
+Default Distribution: docker-desktop
+
+Default Version: 2
+
+
+EXIT 0
+
+COMMAND wsl -l -v
+  NAME              STATE           VERSION
+
+* docker-desktop    Stopped         2
+
+  Ubuntu            Stopped         2
+
+
+EXIT 0
+
+COMMAND py --version
+Python 3.15.3
+EXIT 0
+
+COMMAND py -0p
+ -V:3.15 *        C:\Users\<windows-user>\AppData\Local\Programs\Python\Python315\python.exe
+ -V:3.13          C:\Users\<windows-user>\AppData\Local\Programs\Python\Python313\python.exe
+EXIT 0
+
+COMMAND py -3.12 --version
+No suitable Python runtime found
+EXIT 103
+
+COMMAND py -3.11 --version
+No suitable Python runtime found
+EXIT 103
+
+COMMAND python --version
+Python 3.13.5
+EXIT 0
+
+COMMAND where.exe python
+C:\Users\<windows-user>\AppData\Local\Programs\Python\Python313\python.exe
+C:\Users\<windows-user>\AppData\Local\Microsoft\WindowsApps\python.exe
+EXIT 0
+
+COMMAND where.exe py
+C:\Users\<windows-user>\AppData\Local\Programs\Python\Launcher\py.exe
+EXIT 0
+
+Git after refreshing PATH for the verification process only:
+COMMAND git --version
+git version 2.56.1.windows.2
+EXIT 0
+COMMAND git rev-parse --show-toplevel
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+COMMAND git status --short
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+COMMAND git branch --show-current
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+COMMAND git rev-parse --is-inside-work-tree
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+
+Python 3.12 was not detected at the checked standard paths or interpreter registration locations. The launcher still exited 103 after the same PATH refresh. Repository marker checks found none at this folder, its ancestors or nested within it.

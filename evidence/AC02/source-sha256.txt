@@ -1,0 +1,8 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:09:21.9699173+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Generated in PowerShell using a repeating [byte[]](0..250) pattern, clipped at 3 MiB and written with System.IO.File.WriteAllBytes.
+Get-FileHash -LiteralPath data/local/phase3-163c3cffa6c949519d21812c9b8b98b7-source.bin -Algorithm SHA256
+exit=0 bytes=3145728 SHA256=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745
+Planned HDFS test block size is 1 MiB, permitting three blocks with compact local I/O.
+[2026-12-16T13:29:40.2838051+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Get-FileHash -Algorithm SHA256 phase3-163c3cffa6c949519d21812c9b8b98b7-source.bin = A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745. 3 MiB test file with 1 MiB blocks.

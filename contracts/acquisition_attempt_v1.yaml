@@ -1,0 +1,4 @@
+schema_version: 1
+required: [run_id, source_id, origin_url, request_parameters, started_at_utc, final_status, states, transport_attempts]
+transport_required: [timestamp_utc, status_code, elapsed_seconds, bytes_received, error_class]
+

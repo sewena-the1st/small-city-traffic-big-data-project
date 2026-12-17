@@ -1,0 +1,92 @@
+Windows-host-Linux-containers — 2026-12-14
+
+COMMAND $PSVersionTable
+Name                           Value                                                                                   
+----                           -----                                                                                   
+PSVersion                      5.1.26100.9818                                                                          
+PSEdition                      Desktop                                                                                 
+PSCompatibleVersions           {1.0, 2.0, 3.0, 4.0...}                                                                 
+BuildVersion                   10.0.26100.9818                                                                         
+CLRVersion                     4.0.30319.42000                                                                         
+WSManStackVersion              3.0                                                                                     
+PSRemotingProtocolVersion      2.3                                                                                     
+SerializationVersion           1.1.0.1
+POWERSHELL OK
+
+COMMAND Get-Location
+C:\Users\<windows-user>\OneDrive\Desktop\bigdata-final-project
+POWERSHELL OK
+
+COMMAND Get-ComputerInfo -Property WindowsProductName,WindowsVersion,OsBuildNumber,OsArchitecture
+WindowsProductName WindowsVersion OsBuildNumber OsArchitecture
+------------------ -------------- ------------- --------------
+Windows 10 Pro     2009           26300         64-bit
+POWERSHELL OK
+
+COMMAND Workspace root markers and filesystem
+{"Architecture":true,"Requirements":true,"Decisions":true,"Plan":false,"GitMarker":false,"Filesystem":"NTFS","Length":53,"Spaces":false,"NonAscii":false,"OneDrive":true}
+POWERSHELL OK
+
+COMMAND py -3.12 --version
+Python 3.12.10
+EXIT 0
+
+COMMAND py -0p
+ -V:3.15 *        C:\Users\<windows-user>\AppData\Local\Programs\Python\Python315\python.exe
+ -V:3.13          C:\Users\<windows-user>\AppData\Local\Programs\Python\Python313\python.exe
+ -V:3.12          C:\Users\<windows-user>\AppData\Local\Programs\Python\Python312\python.exe
+EXIT 0
+
+COMMAND git --version
+git version 2.56.1.windows.2
+EXIT 0
+
+COMMAND git rev-parse --show-toplevel
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+
+COMMAND git status --short
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+
+COMMAND git branch --show-current
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+
+COMMAND git rev-parse --is-inside-work-tree
+fatal: not a git repository (or any of the parent directories): .git
+EXIT 128
+
+Local initialisation in the confirmed Phase 0 project root and verification:
+COMMAND git init -b main
+Initialized empty Git repository in C:/Users/<windows-user>/OneDrive/Desktop/bigdata-final-project/.git/
+EXIT 0
+COMMAND git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/
+	evidence/
+	progress.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+EXIT 0
+COMMAND git rev-parse --show-toplevel
+C:/Users/<windows-user>/OneDrive/Desktop/bigdata-final-project
+EXIT 0
+COMMAND git status --short
+?? docs/
+?? evidence/
+?? progress.md
+EXIT 0
+COMMAND git branch --show-current
+main
+EXIT 0
+COMMAND git rev-parse --is-inside-work-tree
+true
+EXIT 0
+
+No files were staged or committed. CODEX_PLAN.md remains absent; the existing Phase 0 project documents identify the root.

@@ -1,0 +1,18 @@
+Phase 1 Ubuntu recheck, 2026-12-14
+Selected distro Ubuntu, WSL VERSION 2 and Running before checks. Ordinary Linux user verified.
+cat /etc/os-release — exit 0, Ubuntu 26.04.1 LTS (Resolute Raccoon).
+uname -a — exit 0, Linux 6.18.58.1-microsoft-standard-WSL2 x86_64, hostname omitted.
+uname -m — exit 0, x86_64. nproc — exit 0, 16.
+free -h — exit 0, 7.7Gi total, 6.9Gi available, 2.0Gi swap.
+df -h . — exit 0, /mnt/c 476G total, 108G available.
+df -T . — exit 0, /mnt/c 9p, 498801988 total and 112472220 available 1K blocks.
+df -h ~ and df -T ~ — exit 0 each, ext4 root, 1007G total, 955G free within guest.
+pwd and stat — /mnt/c/Users/<windows-user>/OneDrive/Desktop/bigdata-final-project, directory mode 777. Write access check succeeded without writing a file.
+python3 --version and executable/version probe — exit 0 each, /usr/bin/python3, 3.14.4, x86_64 64-bit. python3.11 and python3.12 lookup exit 1 each.
+git --version — exit 0, 2.53.0. All four read-only working-tree checks exit 128, fatal: not a git repository.
+docker version — exit 1, client 29.10.1 windows/amd64, no server section.
+docker compose version — exit 0, v5.8.1. docker context show — exit 0, desktop-linux.
+docker info --format '{{json .}}' — exit 0 with the integration error and empty engine fields (NCPU 0, MemTotal 0, missing engine OS, architecture and server version).
+docker run --rm hello-world — exit 1 with the integration error. No pull output or completion greeting. No container execution was observed.
+Relevant Docker diagnostic — The command 'docker' could not be found in this WSL 2 distro. We recommend to activate the WSL integration in Docker Desktop settings.
+

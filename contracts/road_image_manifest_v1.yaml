@@ -1,0 +1,36 @@
+product: road_image_manifest_v1
+schema_version: 1
+status: PROPOSED
+source: kitti_object_detection
+licence_status: PENDING_PROFILE_OR_APPROVAL
+grain: One row per image
+unique_key: [image_id]
+fields:
+  image_id: string
+  controlled_image_path: string
+  controlled_label_path: string_nullable
+  file_size_bytes: int64
+  format: string
+  width: int64
+  height: int64
+  image_sha256: sha256
+  label_sha256: sha256_nullable
+  origin: string
+  split: string
+  image_available: boolean
+  label_available: boolean
+  license_reference: string
+  access_status: string
+  profile_run_id: string
+time_semantics: Static asset manifest
+units: {file_size_bytes: bytes, width: pixels, height: pixels}
+producer: scripts/profile_images.py
+quality_rule: Unique image IDs and controlled paths; missing labels use null path and hash and false availability.
+storage_format: parquet
+profile_format: json
+location_template: /data/products/road_image_manifest_v1/R1/<run_id>/
+access: Consumers require authorization to open controlled local or approved storage paths.
+distribution: Deliver eligible manifest metadata independently. Image and label bytes remain outside Git and public releases.
+required_release_metadata: [lineage, temporal_coverage, spatial_coverage, row_count, bytes, quality_summary, readback]
+release_metadata_status: PENDING_EXECUTION
+

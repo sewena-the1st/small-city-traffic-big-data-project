@@ -1,0 +1,73 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:29:54.4343398+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode1
+[2026-12-16T13:29:54.6365447+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:29:54.6413210+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:29:54.7153166+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+172.18.0.6
+[2026-12-16T13:29:54.7186670+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode1 at 172.18.0.6 hosts a fixture replica.
+[2026-12-16T13:29:54.7295943+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode2
+[2026-12-16T13:29:54.9672743+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:29:54.9692723+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:29:55.0484690+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+172.18.0.5
+[2026-12-16T13:29:55.0504781+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode2 at 172.18.0.5 hosts a fixture replica.
+[2026-12-16T13:29:55.0633331+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode3
+[2026-12-16T13:29:55.2695716+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:29:55.2716750+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:29:55.3468023+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+172.18.0.4
+[2026-12-16T13:29:55.3488136+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode3 at 172.18.0.4 hosts a fixture replica.
+[2026-12-16T13:30:05.1653687+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode1
+[2026-12-16T13:30:05.3731697+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:30:05.3797629+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:30:05.4533303+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+172.18.0.6
+[2026-12-16T13:30:05.4587835+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode1 at 172.18.0.6 hosts a fixture replica.
+[2026-12-16T13:30:05.4655710+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode2
+[2026-12-16T13:30:05.6683703+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:30:05.6703701+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:30:05.7746871+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+172.18.0.5
+[2026-12-16T13:30:05.7767160+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode2 at 172.18.0.5 hosts a fixture replica.
+[2026-12-16T13:30:05.7923103+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode3
+[2026-12-16T13:30:05.9943632+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:30:05.9964196+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:30:06.0735901+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+172.18.0.4
+[2026-12-16T13:30:06.0751575+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode3 at 172.18.0.4 hosts a fixture replica.

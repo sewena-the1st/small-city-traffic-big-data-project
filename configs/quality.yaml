@@ -1,0 +1,11 @@
+status: PLANNED
+dispositions: [accepted, quarantined, rejected]
+rules:
+  - required_fields
+  - schema_types
+  - valid_source_timestamp
+  - nonnegative_volume
+  - unique_observation
+  - source_completeness
+reconciliation: input_equals_accepted_plus_quarantined_plus_rejected
+fixture_policy: isolate_injected_anomalies_from_real_acquisitions

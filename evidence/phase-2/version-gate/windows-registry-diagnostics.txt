@@ -1,0 +1,76 @@
+Phase 2 Spark version gate — Windows diagnostics, 2026-12-14
+
+The PowerShell cmdlet outcomes below do not have native process exit codes. The HTTP 401 response establishes Windows HTTPS reachability to the registry authentication challenge. It does not establish daemon pull or layer access. Firewall defaults do not establish the absence of more specific rules or institutional filtering. VPN-like adapter count does not establish which path Docker traffic uses. Proxy settings were inspected read-only, with proxy addresses and credentials omitted. The mode lookup printed no matching settings fields.
+
+COMMAND Resolve-DnsName registry-1.docker.io
+Name                 Type IPAddress      NameHost
+----                 ---- ---------      --------
+registry-1.docker.io    A 32.196.12.193          
+registry-1.docker.io    A 98.89.187.10           
+registry-1.docker.io    A 54.165.201.65          
+registry-1.docker.io    A 52.86.155.222          
+registry-1.docker.io    A 3.230.226.18           
+registry-1.docker.io    A 3.232.7.125            
+registry-1.docker.io    A 35.174.58.52           
+registry-1.docker.io    A 34.192.177.240
+OUTCOME PowerShell success (no native exit code)
+COMMAND Test-NetConnection registry-1.docker.io -Port 443
+ComputerName         RemoteAddress RemotePort TcpTestSucceeded
+------------         ------------- ---------- ----------------
+registry-1.docker.io 35.174.58.52         443             True
+OUTCOME PowerShell success (no native exit code)
+COMMAND Invoke-WebRequest -Uri "https://registry-1.docker.io/v2/" -UseBasicParsing
+HTTP 401
+COMMAND docker version
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:49:13 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.102.0 (247973)
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:43 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+EXIT 0
+COMMAND docker context show
+desktop-linux
+EXIT 0
+COMMAND docker info --format '{{.OSType}}'
+linux
+EXIT 0
+COMMAND Docker daemon proxy presence (values redacted)
+{"HTTPProxyPresent":true,"HTTPSProxyPresent":true,"NoProxyPresent":true}
+OUTCOME PowerShell success (no native exit code)
+COMMAND Docker Desktop proxy settings (mode and field presence only)
+
+OUTCOME PowerShell success (no native exit code)
+COMMAND VPN profile and active-adapter indicators (counts)
+Windows VPN profiles: 0; connected: 0
+Active VPN-like adapters: 1
+OUTCOME PowerShell success (no native exit code)
+COMMAND Active Windows firewall policy (profile and outbound default)
+Name    Enabled DefaultOutboundAction
+----    ------- ---------------------
+Domain     True                 Allow
+Private    True                 Allow
+Public     True                 Allow
+OUTCOME PowerShell success (no native exit code)
+

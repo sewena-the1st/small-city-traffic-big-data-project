@@ -1,0 +1,15 @@
+Phase 1 Windows recheck, 2026-12-14
+$PSVersionTable — Windows PowerShell 5.1.26100.9818 Desktop.
+Get-Location — C:/Users/<windows-user>/OneDrive/Desktop/bigdata-final-project (redacted).
+wsl --status — sandbox exit -1, Wsl/E_ACCESSDENIED. Ordinary account exit 0, default docker-desktop, mode 2.
+wsl -l -v — sandbox exit -1, Wsl/E_ACCESSDENIED. Ordinary account exit 0, Ubuntu Running VERSION 2 and docker-desktop Stopped VERSION 2 at listing time.
+wsl --version — exit 0, WSL 3.0.5.0, kernel 6.18.58.1-1, Windows 10.0.26300.9974.
+docker version — sandbox exit 1, config and named-pipe permission denied. Ordinary account exit 0, Docker Desktop 4.102.0 (247973), client and server 29.10.1.
+docker compose version — exit 0 twice, v5.8.1, sandbox config warning.
+docker context show — exit 0, desktop-linux.
+docker info --format '{{.ID}}' — exit -1 observed. No engine identifier retained.
+docker info --format '{{json .}}' — exit 0, Linux x86_64, 16 CPUs, 8231190528 memory bytes, overlayfs, engine 29.10.1.
+docker system df --format '{{.Type}} {{.Size}}' — exit 0, 0B each for images, containers, local volumes and build cache before the smoke attempt.
+git --version — unavailable on Windows PATH, no native exit code.
+Host — 16 logical CPUs, 16987074560 RAM bytes. NTFS C: 510773235712 total and 115172544512 available bytes. Eleven workspace files, 70390 bytes before updates. No root .git marker.
+

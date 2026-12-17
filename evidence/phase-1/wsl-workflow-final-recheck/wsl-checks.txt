@@ -1,0 +1,7 @@
+Phase 1 Ubuntu WSL 2 recheck, 2026-12-14.
+
+wsl --status — exit 0. Default distribution docker-desktop, default mode 2.
+wsl -l -v — exit 0. Ubuntu listed as Stopped, VERSION 2. docker-desktop also showed Stopped at this initial snapshot.
+wsl --list --running --quiet — exit 0. docker-desktop was listed after the host Docker diagnostics. Ubuntu remained absent from the running list.
+
+Ubuntu was not launched because the requested verification must preserve its runtime state. All Ubuntu shell checks have no native exit code. The Ubuntu smoke command did not run, so image pull and completion are pending. Current Ubuntu engine identity, kernel, resource readings and filesystem type were not measured. See command-status.md for the complete pending list.

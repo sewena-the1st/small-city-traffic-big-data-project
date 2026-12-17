@@ -1,0 +1,20 @@
+Windows-native Phase 1, 2026-12-14
+
+$PSVersionTable — PowerShell 5.1.26100.9818, Desktop edition.
+Get-Location — C:\Users\<windows-user>\OneDrive\Desktop\bigdata-final-project (redacted).
+Get-ComputerInfo — WindowsProductName Windows 10 Pro, WindowsVersion 2009, OsBuildNumber 26300, OsArchitecture 64-bit (as returned).
+wsl --status — exit 0. Default docker-desktop, version 2.
+wsl -l -v — exit 0. docker-desktop Stopped, Ubuntu Running, both version 2. Informational results only.
+
+py --version — exit 0, Python 3.13.5.
+py -0p — exit 0, only 3.13 at C:\Users\<windows-user>\AppData\Local\Programs\Python\Python313\python.exe.
+py -3.12 --version — exit 103, No suitable Python runtime found.
+py -3.11 --version — exit 103, No suitable Python runtime found.
+python --version — exit 0, Python 3.13.5.
+where.exe python — exit 0, the redacted Python313 interpreter and a WindowsApps alias.
+where.exe py — exit 0, C:\Users\<windows-user>\AppData\Local\Programs\Python\Launcher\py.exe.
+
+git --version and working-tree commands — CommandNotFoundException from PATH lookup. No native exit code. No .git marker at workspace root. Common Git for Windows executable locations checked and absent.
+Workspace path length 53 characters, no spaces or non-ASCII characters, under OneDrive on C: NTFS.
+Windows host resource outputs are summarised in resource-summary.md and command-status.md.
+

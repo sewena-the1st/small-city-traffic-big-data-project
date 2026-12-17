@@ -1,0 +1,46 @@
+schema_version: 1
+backend: hdfs
+local_root: data/local/ingestion
+hdfs_root: /data/bronze
+connect_timeout_seconds: 10
+read_timeout_seconds: 45
+max_attempts: 3
+backoff_seconds: 1
+sources:
+  uci_metro:
+    catalogue_id: uci_metro_interstate
+    method: https
+    filename: metro-interstate.zip
+    media_type: application/zip
+    format: csv
+    compression: zip+gzip
+    max_bytes: 2000000
+    request_keys: []
+  open_meteo:
+    catalogue_id: open_meteo_historical
+    method: https
+    filename: archive-response.json
+    media_type: application/json
+    format: json
+    compression: none
+    max_bytes: 1000000
+    request_keys: [latitude, longitude, start_date, end_date, timezone, models, hourly]
+  nyc_tlc_yellow:
+    catalogue_id: nyc_tlc_trips
+    method: retained
+    filename: yellow_tripdata_2024-01.parquet
+    media_type: application/octet-stream
+    format: parquet
+    compression: parquet_internal
+    max_bytes: 70000000
+    request_keys: []
+  kitti:
+    catalogue_id: kitti_object_detection
+    method: controlled_metadata
+    filename: road_image_manifest_v1.json
+    media_type: application/json
+    format: image_manifest
+    compression: none
+    max_bytes: 20000000
+    request_keys: []
+

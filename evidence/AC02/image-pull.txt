@@ -1,0 +1,57 @@
+Phase 3 Hadoop image acquisition, 2026-12-16 (Asia/Shanghai)
+
+Command: docker pull docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+The verified upstream manifest lists 1,283,849,729 compressed layer bytes, counting repeated descriptors. The pinned image was absent locally before the command.
+
+docker.io/apache/hadoop@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635: Pulling from apache/hadoop
+a99f0329f9e1: Pulling fs layer
+6503fca807cb: Pulling fs layer
+69eee4d1412e: Pulling fs layer
+dd8821c3ffc7: Pulling fs layer
+8ba884070f61: Pulling fs layer
+13a0fd9e312b: Pulling fs layer
+93cf21fbbef2: Pulling fs layer
+62371aa21ed7: Pulling fs layer
+086c6a12104a: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e8adfb95322d: Pulling fs layer
+b08b5eed2a97: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+08af2d7d7ec2: Pulling fs layer
+0bbf317e5999: Pulling fs layer
+782cc61249e1: Pulling fs layer
+73bf0366d627: Pulling fs layer
+c778ba593b2f: Pulling fs layer
+126875c5019e: Pulling fs layer
+36b23ba8b2ef: Pulling fs layer
+a3de4f0aebed: Pulling fs layer
+34a986ee3c28: Pulling fs layer
+95cfbfe67739: Pulling fs layer
+4f4fb700ef54: Already exists
+dd8821c3ffc7: Download complete
+a99f0329f9e1: Download complete
+69eee4d1412e: Download complete
+6503fca807cb: Download complete
+e8adfb95322d: Download complete
+13a0fd9e312b: Download complete
+b08b5eed2a97: Download complete
+782cc61249e1: Download complete
+73bf0366d627: Download complete
+a3de4f0aebed: Download complete
+62371aa21ed7: Download complete
+93cf21fbbef2: Download complete
+086c6a12104a: Download complete
+95cfbfe67739: Download complete
+34a986ee3c28: Download complete
+126875c5019e: Download complete
+08af2d7d7ec2: Download complete
+
+State at this capture: pull in progress. The project storage profile is waiting for the exact local image.
+[2026-12-16T13:24:28.9809905+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 Native pull cancelled after transport fallback finished. Last output: 36b23ba8b2ef: Download complete. exit=1.
+[2026-12-16T13:24:29.3123538+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 Windows Python 3.12 official registry content transfer: 1283859214 / 1283859214 bytes. Original manifest and all blobs match upstream SHA-256 digests. Verified OCI archive assembled. exit=0.
+[2026-12-16T13:24:29.3244544+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 docker image load --platform linux/amd64 --input .venv/phase3-hadoop-pinned-image/hadoop-pinned.tar
+[2026-12-16T13:24:58.5158649+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 Loaded image: apache/hadoop:3.4.2
+[2026-12-16T13:24:58.5608871+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 exit=0
+[2026-12-16T13:24:58.5825696+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 docker image inspect exact pinned reference
+[2026-12-16T13:24:58.7539774+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 linux/amd64 sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 ["apache/hadoop@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635"]
+[2026-12-16T13:24:58.7573983+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 exit=0

@@ -1,0 +1,11 @@
+status: PROPOSED
+broker: kafka:9092
+host_broker: 127.0.0.1:29092
+topic_prefix: smart-city
+event_type: historical_replay
+preserve_original_event_time: true
+window_policy: final_only
+delivery_scope: PENDING_VERIFICATION
+watermark_delay: PENDING_PHASE_10
+window_duration: PENDING_PHASE_10
+checkpoint_location: PENDING_PHASE_10

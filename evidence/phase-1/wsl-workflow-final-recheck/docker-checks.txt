@@ -1,0 +1,10 @@
+Phase 1 Docker Desktop WSL 2 workflow evidence, 2026-12-14.
+
+Windows docker version — exit 0. Docker Desktop 4.102.0 (247973), Docker client and server 29.10.1, server Linux amd64.
+Windows docker compose version — exit 0, v5.8.1.
+Windows docker context show — exit 0, desktop-linux.
+Windows docker info --format '{{json .}}' — exit 0. Selected fields NCPU 16, MemTotal 8231190528, OSType linux, Architecture x86_64, Driver overlayfs and ServerVersion 29.10.1.
+Windows docker system df — exit 0. One image, 36.94 kB. Containers, local volumes and build cache 0B.
+Ubuntu Docker version, Compose, context, info and smoke — no native exit codes. Ubuntu was stopped. No Ubuntu engine response or same-engine proof. No new smoke container was run in this pass.
+
+The archived Windows-native smoke result applies to Windows Docker access. The earlier Ubuntu integration failure is historical evidence only.

@@ -1,0 +1,66 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:26:37.3683938+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir -p /data
+[2026-12-16T13:26:39.5895620+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:14.0686046+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/bronze
+[2026-12-16T13:29:16.3529395+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:16.3545419+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/silver
+[2026-12-16T13:29:18.4799569+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:18.4825869+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/gold
+[2026-12-16T13:29:20.7027191+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:20.7047627+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/quarantine
+[2026-12-16T13:29:22.8265706+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:22.8285729+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/rejected
+[2026-12-16T13:29:25.1820938+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:25.1852355+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/products
+[2026-12-16T13:29:27.5120376+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:27.5141507+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/stream
+[2026-12-16T13:29:29.6721405+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:29.6741572+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/checkpoints
+[2026-12-16T13:29:31.8595028+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:31.8618574+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -ls -R /data
+[2026-12-16T13:29:34.3566364+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+drwxrwx---+  - hadoop supergroup          0 2026-12-16 13:26 /data/bronze
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:26 /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:29 /data/checkpoints
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:29 /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/gold
+drwxrwx---+  - batch     supergroup          0 2026-12-16 13:27 /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/products
+drwxrwx---+  - publisher supergroup          0 2026-12-16 13:28 /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/quarantine
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/rejected
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:28 /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/silver
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/stream
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:28 /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7

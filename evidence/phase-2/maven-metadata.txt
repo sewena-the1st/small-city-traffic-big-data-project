@@ -1,0 +1,30 @@
+Phase 2 Maven metadata, 2026-12-14
+Wrapper 3.3.4 only-script ZIP SHA-256: 6cb584c2bc907b849a0b931d8266d3ff3214cdd3127115ed4f49fb7176413d36
+mvnw SHA-256: cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02
+mvnw.cmd SHA-256: 46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c
+Maven 3.9.11 binary ZIP SHA-256: 0d7125e8c91097b36edb990ea5934e6c68b4440eef4ea96510a0f6815e7eeadb
+
+The initial Maven Central metadata connection timed out after the wrapper archive and Maven checksum were obtained. Targeted metadata requests returned:
+('spark_python_recipe', 200, ['apt-get install -y python3 python3-pip; \\'])
+('spark_core_pom', 'unavailable', '<urlopen error _ssl.c:993: The handshake operation timed out>')
+('hadoop_recipe', 'unavailable', '<urlopen error _ssl.c:993: The handshake operation timed out>')
+('kafka_connector_parent', 200, ['<flink.version>1.20.0</flink.version>', '<kafka.version>3.4.0</kafka.version>'])
+('flink-streaming-java', 200, [])
+('flink-clients', 200, [])
+('flink-connector-base', 'unavailable', '<urlopen error _ssl.c:993: The handshake operation timed out>')
+('flink-hadoop-fs', 200, [])
+('flink-connector-kafka', 200, [])
+('hadoop-client', 'unavailable', '<urlopen error _ssl.c:993: The handshake operation timed out>')
+('maven-clean-plugin', 200, [])
+('maven-compiler-plugin', 200, [])
+('maven-resources-plugin', 200, [])
+('maven-surefire-plugin', 200, [])
+('maven-jar-plugin', 200, [])
+('maven-shade-plugin', 200, [])
+
+Retry for flink-connector-base:1.20.3:
+HTTP/1.1 200 OK
+metadata exit 0
+
+Hadoop client 3.4.2 and Spark's Hadoop 3.3.4 client baseline were corroborated using the published Maven Central POMs, URL references in docs/versions.md. No Maven build or Flink submission ran.
+

@@ -1,0 +1,5 @@
+source_name,status,retrieval_utc,logical_row_count,file_count,file_size_bytes,raw_sha256,schema_fingerprint,error
+uci_metro_interstate,malformed,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,Unexpected Content-Type ''
+open_meteo_historical,valid,2026-12-16T13:41:26.554139Z,72,1,2385,a63803cf9ee827de4d76327f262d9f2a78f87b849d20ed5f919c929a6a38f66e,8dd3904034cb7ca4cf3b8770537f97910e5d58f20e53894ad5d40813977bd1ba,
+nyc_tlc_trips,malformed,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,Unexpected Content-Type 'binary/octet-stream'
+kitti_object_detection,blocked,UNKNOWN,0,0,UNKNOWN,UNKNOWN,b2c0bb55d978268647c4880bd8c0971b4644f033faf82d2f4deea113610b4a1c,

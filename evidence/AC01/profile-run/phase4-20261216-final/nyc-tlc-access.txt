@@ -1,0 +1,213 @@
+{
+  "source_name": "nyc_tlc_trips",
+  "source_type": "parquet",
+  "official_url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "data_url_or_endpoint": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "source_version": "Yellow Taxi 2024-01",
+  "period_or_query_window": "January 2024 nominal release month, with observed timestamp bounds reported separately.",
+  "retrieval_utc": "2026-12-16T13:46:32.254062Z",
+  "local_path": "data/local/profile-cache/phase4-20261216-final/yellow-tripdata-2024-01.parquet",
+  "file_size_bytes": 49961641,
+  "raw_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "logical_row_count": 2964624,
+  "file_count": 1,
+  "schema_fingerprint": "9e0abddd1d08b9477d6163a1f409a7f3442df64622b53e30738814430dfe0537",
+  "license_reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "redistribution_status": "UNKNOWN",
+  "timezone_status": "UNKNOWN",
+  "geographic_scope": "NYC taxi zones and codes, not GPS coordinates.",
+  "business_grain": "One submitted Yellow Taxi trip record.",
+  "candidate_business_key": "Complete source field tuple among rows with vendor, both timestamp and both location IDs. Identical payloads collapse conservatively and may represent separate trips.",
+  "limitations": [
+    "No guaranteed unique trip ID.",
+    "No timezone offset in documented datetime fields.",
+    "Out-of-period and invalid source records must be preserved for quality assessment."
+  ],
+  "acquisition_attempts": [
+    {
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "utc": "2026-12-16T13:44:49.171337Z",
+      "range": "bytes=0-3",
+      "http_status": 206,
+      "etag": "\"d6ebae95a45f284994e283e2df97c06f-3\"",
+      "size": 49961641
+    },
+    {
+      "range": "bytes=0-2097151",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=2097152-4194303",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=4194304-6291455",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=6291456-8388607",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=8388608-10485759",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=10485760-12582911",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=12582912-14680063",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=14680064-16777215",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=16777216-18874367",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=18874368-20971519",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=20971520-23068671",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=23068672-25165823",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=25165824-27262975",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=27262976-29360127",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=29360128-31457279",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=31457280-33554431",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=33554432-35651583",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=35651584-37748735",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=37748736-39845887",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=39845888-41943039",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=41943040-44040191",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=44040192-46137343",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=46137344-48234495",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 2097152
+    },
+    {
+      "range": "bytes=48234496-49961640",
+      "utc": "2026-12-16T13:44:52.583227Z",
+      "attempt": 1,
+      "http_status": 206,
+      "bytes": 1727145
+    },
+    {
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "etag": "\"d6ebae95a45f284994e283e2df97c06f-3\"",
+      "file_size_bytes": 49961641,
+      "retrieval_utc": "2026-12-16T13:46:32.254062Z"
+    }
+  ],
+  "request_parameters": {},
+  "status": "valid",
+  "profile_run_id": "phase4-20261216-final"
+}

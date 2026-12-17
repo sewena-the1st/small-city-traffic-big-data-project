@@ -1,0 +1,140 @@
+{
+  "run_id": "uci_metro-first",
+  "source_id": "uci_metro",
+  "origin_url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+  "request_parameters": {},
+  "started_at_utc": "2026-12-16T14:19:29.001608Z",
+  "source_version": "UCI dataset 492 archive",
+  "format": "csv",
+  "states": [
+    {
+      "state": "DISCOVERED",
+      "utc": "2026-12-16T14:19:29.001608Z"
+    },
+    {
+      "state": "DOWNLOADING",
+      "utc": "2026-12-16T14:19:29.008782Z"
+    },
+    {
+      "state": "DOWNLOADED_TEMPORARY",
+      "utc": "2026-12-16T14:19:36.365162Z"
+    },
+    {
+      "state": "RESPONSE_VALIDATED",
+      "utc": "2026-12-16T14:19:36.365162Z"
+    },
+    {
+      "state": "HASHED",
+      "utc": "2026-12-16T14:19:36.365162Z"
+    },
+    {
+      "state": "FORMAT_VALIDATED",
+      "utc": "2026-12-16T14:19:37.309566Z"
+    },
+    {
+      "state": "RE_READ_VERIFIED",
+      "utc": "2026-12-16T14:19:37.309566Z"
+    },
+    {
+      "state": "MANIFEST_PREPARED",
+      "utc": "2026-12-16T14:19:37.326561Z"
+    },
+    {
+      "state": "ATOMIC_COMMIT",
+      "utc": "2026-12-16T14:20:22.363344Z"
+    },
+    {
+      "state": "VERIFIED",
+      "utc": "2026-12-16T14:20:22.363344Z"
+    }
+  ],
+  "transport_attempts": [
+    {
+      "timestamp_utc": "2026-12-16T14:19:29.008782Z",
+      "status_code": 200,
+      "elapsed_seconds": 7.343,
+      "bytes_received": 405547,
+      "error_class": null
+    }
+  ],
+  "acquisition_mode": "official_https",
+  "received_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+  "temporary_reread_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+  "logical_record_count": 48204,
+  "distinct_business_key_count": null,
+  "byte_size": 405547,
+  "retrieved_at_utc": "2026-12-16T14:19:36.364162Z",
+  "anomalies": {
+    "distinct_valid_hours": 40575,
+    "invalid_timestamp_count": 0,
+    "invalid_timestamp_samples": [],
+    "timestamp_examples": [
+      "2012-10-02 09:00:00",
+      "2012-10-02 10:00:00",
+      "2012-10-02 11:00:00",
+      "2012-10-02 12:00:00",
+      "2012-10-02 13:00:00"
+    ],
+    "repeated_hours": 5445,
+    "extra_timestamp_rows": 7629,
+    "conflicting_hours": 0,
+    "conflict_examples": {},
+    "repeated_hour_examples": {
+      "2012-10-10 07:00:00": 2,
+      "2012-10-10 08:00:00": 2,
+      "2012-10-10 09:00:00": 2,
+      "2012-10-14 09:00:00": 3,
+      "2012-10-14 10:00:00": 2,
+      "2012-10-14 11:00:00": 2,
+      "2012-10-14 12:00:00": 3,
+      "2012-10-14 13:00:00": 3,
+      "2012-10-14 14:00:00": 3,
+      "2012-10-14 15:00:00": 2
+    },
+    "exact_duplicates": 17,
+    "holiday_values": {
+      "None": 48143,
+      "Columbus Day": 5,
+      "Veterans Day": 5,
+      "Thanksgiving Day": 6,
+      "Christmas Day": 6,
+      "New Years Day": 6,
+      "Washingtons Birthday": 5,
+      "Memorial Day": 5,
+      "Independence Day": 5,
+      "State Fair": 5,
+      "Labor Day": 7,
+      "Martin Luther King Jr Day": 6
+    },
+    "weather_categories": {
+      "Clouds": 15164,
+      "Clear": 13391,
+      "Rain": 5672,
+      "Drizzle": 1821,
+      "Mist": 5950,
+      "Haze": 1360,
+      "Fog": 912,
+      "Thunderstorm": 1034,
+      "Snow": 2876,
+      "Squall": 4,
+      "Smoke": 20
+    },
+    "archive_member": "Metro_Interstate_Traffic_Volume.csv.gz",
+    "gzip_bytes": 405373,
+    "gzip_sha256": "0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07",
+    "csv_sha256": "749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e",
+    "csv_bytes": 3237208,
+    "assignment_fields_absent": [
+      "road segment",
+      "direction"
+    ],
+    "road_segment": "ATR 301 dataset context",
+    "direction": "westbound dataset context",
+    "timezone_rule": "Original offset-free hours preserved; DST handling unknown"
+  },
+  "schema_fingerprint": "01e17cdb5fe3f1a6cc5296078e220312254b91c5c7111958558986053c2dab81",
+  "backend": "hdfs",
+  "final_status": "COMMITTED",
+  "committed_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+  "manifest_path": "hdfs://namenode:8020/data/bronze/uci_metro/snapshot=b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768/manifest.json"
+}

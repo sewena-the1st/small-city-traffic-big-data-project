@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+  "parameters": {
+    "latitude": 44.95,
+    "longitude": -93.15,
+    "start_date": "2018-06-01",
+    "end_date": "2018-06-03",
+    "timezone": "GMT",
+    "models": "era5_land",
+    "hourly": "temperature_2m,precipitation"
+  },
+  "request_identity": "aeb07ec125dfe495582fd4b1ef94427d543191cc469e8a3f527e5da73bd09bd7"
+}

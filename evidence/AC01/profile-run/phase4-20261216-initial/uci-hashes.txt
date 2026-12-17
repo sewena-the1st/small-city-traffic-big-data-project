@@ -1,0 +1,5 @@
+{
+  "raw_sha256": "UNKNOWN",
+  "gzip_sha256": "UNKNOWN",
+  "csv_sha256": "UNKNOWN"
+}

@@ -1,0 +1,380 @@
+﻿[2026-12-16T13:01:21.9933248+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker ps -a --format "{{.Names}} {{.Status}}"
+[2026-12-16T13:01:22.1103125+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:22.1298413+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker network ls
+[2026-12-16T13:01:22.2303927+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+NETWORK ID     NAME      DRIVER    SCOPE
+a56c93cc2915   bridge    bridge    local
+db0d86efa388   host      host      local
+6d8746238687   none      null      local
+[2026-12-16T13:01:22.2330809+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume ls --format {{.Name}}
+[2026-12-16T13:01:22.3433394+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:25.3683448+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker ps -a --format "{{.Names}} {{.Status}}"
+[2026-12-16T13:01:25.4465945+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:25.4482312+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker network ls
+[2026-12-16T13:01:25.5494580+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+NETWORK ID     NAME      DRIVER    SCOPE
+a56c93cc2915   bridge    bridge    local
+db0d86efa388   host      host      local
+6d8746238687   none      null      local
+[2026-12-16T13:01:25.5511273+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume ls --format {{.Name}}
+[2026-12-16T13:01:25.6329320+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:55.0995117+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker ps -a --format "{{.Names}} {{.Status}}"
+[2026-12-16T13:01:55.2256378+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:55.2441327+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker network ls
+[2026-12-16T13:01:55.3204529+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+NETWORK ID     NAME      DRIVER    SCOPE
+a56c93cc2915   bridge    bridge    local
+db0d86efa388   host      host      local
+6d8746238687   none      null      local
+[2026-12-16T13:01:55.3232228+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume ls --format {{.Name}}
+[2026-12-16T13:01:55.4134016+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:56.8279775+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+namenode smart-city-data-platform_namenode-metadata existing=False
+[2026-12-16T13:01:56.8300183+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode1 smart-city-data-platform_datanode1-blocks existing=False
+[2026-12-16T13:01:56.8463361+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode2 smart-city-data-platform_datanode2-blocks existing=False
+[2026-12-16T13:01:56.8647115+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode3 smart-city-data-platform_datanode3-blocks existing=False
+[2026-12-16T13:01:58.1300000+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker ps -a --format "{{.Names}} {{.Status}}"
+[2026-12-16T13:01:58.1950393+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:01:58.1977508+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker network ls
+[2026-12-16T13:01:58.2866535+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+NETWORK ID     NAME      DRIVER    SCOPE
+a56c93cc2915   bridge    bridge    local
+db0d86efa388   host      host      local
+6d8746238687   none      null      local
+[2026-12-16T13:01:58.2896653+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume ls --format {{.Name}}
+[2026-12-16T13:01:58.3742554+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:25:05.7139034+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker ps -a --format "{{.Names}} {{.Status}}"
+[2026-12-16T13:25:05.8332131+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:25:05.8497266+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker network ls
+[2026-12-16T13:25:05.9322299+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+NETWORK ID     NAME      DRIVER    SCOPE
+a56c93cc2915   bridge    bridge    local
+db0d86efa388   host      host      local
+6d8746238687   none      null      local
+[2026-12-16T13:25:05.9352416+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume ls --format {{.Name}}
+[2026-12-16T13:25:06.0482983+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:25:08.0361218+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+namenode smart-city-data-platform_namenode-metadata existing=False
+[2026-12-16T13:25:08.0371285+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode1 smart-city-data-platform_datanode1-blocks existing=False
+[2026-12-16T13:25:08.0555602+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode2 smart-city-data-platform_datanode2-blocks existing=False
+[2026-12-16T13:25:08.0703873+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+datanode3 smart-city-data-platform_datanode3-blocks existing=False
+[2026-12-16T13:25:10.6058129+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker ps -a --format "{{.Names}} {{.Status}}"
+[2026-12-16T13:25:10.7039498+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:25:10.7061900+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker network ls
+[2026-12-16T13:25:10.7921011+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+NETWORK ID     NAME      DRIVER    SCOPE
+a56c93cc2915   bridge    bridge    local
+db0d86efa388   host      host      local
+6d8746238687   none      null      local
+[2026-12-16T13:25:10.7937679+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume ls --format {{.Name}}
+[2026-12-16T13:25:10.8852252+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:25:10.8872486+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Decision: initialize only the newly identified empty NameNode volume with the image starter.
+[2026-12-16T13:25:10.9085520+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage run --rm --no-deps --pull never -T --entrypoint /bin/sh namenode /phase3-initialize.sh
+[2026-12-16T13:25:15.1904553+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ Network smart-city-data-platform_platform Creating 
+ Volume smart-city-data-platform_namenode-metadata Creating 
+ Volume smart-city-data-platform_namenode-metadata Created 
+ Network smart-city-data-platform_platform Created 
+ Container smart-city-data-platform-namenode-run-d479bffbbb16 Creating 
+ Container smart-city-data-platform-namenode-run-d479bffbbb16 Created 
+2026-12-16 13:25:13 INFO  NameNode:809 - STARTUP_MSG: 
+/************************************************************
+STARTUP_MSG: Starting NameNode
+STARTUP_MSG:   host = 45f924351588/172.18.0.2
+STARTUP_MSG:   args = [-format, -force, ]
+STARTUP_MSG:   version = 3.4.2
+STARTUP_MSG:   classpath = /tmp/tmp.xHKZAskOQz:/opt/hadoop/share/hadoop/common/lib/netty-all-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-http2-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/jetty-webapp-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/kerb-core-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-epoll-4.1.118.Final-linux-aarch_64.jar:/opt/hadoop/share/hadoop/common/lib/stax2-api-4.2.1.jar:/opt/hadoop/share/hadoop/common/lib/metrics-core-3.2.4.jar:/opt/hadoop/share/hadoop/common/lib/jsr311-api-1.1.1.jar:/opt/hadoop/share/hadoop/common/lib/j2objc-annotations-1.1.jar:/opt/hadoop/share/hadoop/common/lib/commons-text-1.10.0.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-xml-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/commons-net-3.9.0.jar:/opt/hadoop/share/hadoop/common/lib/jcip-annotations-1.0-1.jar:/opt/hadoop/share/hadoop/common/lib/httpclient-4.5.13.jar:/opt/hadoop/share/hadoop/common/lib/commons-logging-1.3.0.jar:/opt/hadoop/share/hadoop/common/lib/hadoop-shaded-protobuf_3_25-1.4.0.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-unix-common-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-kqueue-4.1.118.Final-osx-x86_64.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-rxtx-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/commons-configuration2-2.10.1.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-memcache-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/woodstox-core-5.4.0.jar:/opt/hadoop/share/hadoop/common/lib/dnsjava-3.6.1.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/jaxb-api-2.2.11.jar:/opt/hadoop/share/hadoop/common/lib/jul-to-slf4j-1.7.36.jar:/opt/hadoop/share/hadoop/common/lib/jaxb-impl-2.2.3-1.jar:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-classes-epoll-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-resolver-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-epoll-4.1.118.Final-linux-riscv64.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-kqueue-4.1.118.Final-osx-aarch_64.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-smtp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/kerby-pkix-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/javax.servlet-api-3.1.0.jar:/opt/hadoop/share/hadoop/common/lib/netty-handler-proxy-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/jetty-util-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/jersey-core-1.19.4.jar:/opt/hadoop/share/hadoop/common/lib/kerby-asn1-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/commons-codec-1.15.jar:/opt/hadoop/share/hadoop/common/lib/jsr305-3.0.2.jar:/opt/hadoop/share/hadoop/common/lib/avro-1.11.4.jar:/opt/hadoop/share/hadoop/common/lib/jackson-databind-2.12.7.1.jar:/opt/hadoop/share/hadoop/common/lib/jsch-0.1.55.jar:/opt/hadoop/share/hadoop/common/lib/nimbus-jose-jwt-9.37.2.jar:/opt/hadoop/share/hadoop/common/lib/commons-collections4-4.4.jar:/opt/hadoop/share/hadoop/common/lib/re2j-1.1.jar:/opt/hadoop/share/hadoop/common/lib/zookeeper-jute-3.8.4.jar:/opt/hadoop/share/hadoop/common/lib/netty-common-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/kerb-crypto-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/jettison-1.5.4.jar:/opt/hadoop/share/hadoop/common/lib/jsp-api-2.1.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-http-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-epoll-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-udt-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/commons-daemon-1.0.13.jar:/opt/hadoop/share/hadoop/common/lib/jetty-io-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/commons-math3-3.6.1.jar:/opt/hadoop/share/hadoop/common/lib/curator-framework-5.2.0.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-socks-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/audience-annotations-0.12.0.jar:/opt/hadoop/share/hadoop/common/lib/gson-2.9.0.jar:/opt/hadoop/share/hadoop/common/lib/kerby-util-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-dns-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/jetty-http-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/zookeeper-3.8.4.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-sctp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/failureaccess-1.0.jar:/opt/hadoop/share/hadoop/common/lib/kerby-config-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/netty-resolver-dns-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/commons-cli-1.9.0.jar:/opt/hadoop/share/hadoop/common/lib/netty-handler-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/httpcore-4.4.13.jar:/opt/hadoop/share/hadoop/common/lib/commons-lang3-3.17.0.jar:/opt/hadoop/share/hadoop/common/lib/hadoop-shaded-guava-1.4.0.jar:/opt/hadoop/share/hadoop/common/lib/reload4j-1.2.22.jar:/opt/hadoop/share/hadoop/common/lib/commons-compress-1.26.1.jar:/opt/hadoop/share/hadoop/common/lib/netty-resolver-dns-native-macos-4.1.118.Final-osx-x86_64.jar:/opt/hadoop/share/hadoop/common/lib/jetty-security-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/netty-handler-ssl-ocsp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/animal-sniffer-annotations-1.17.jar:/opt/hadoop/share/hadoop/common/lib/guava-27.0-jre.jar:/opt/hadoop/share/hadoop/common/lib/hadoop-annotations-3.4.2.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-native-epoll-4.1.118.Final-linux-x86_64.jar:/opt/hadoop/share/hadoop/common/lib/netty-buffer-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/jersey-server-1.19.4.jar:/opt/hadoop/share/hadoop/common/lib/jetty-servlet-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-mqtt-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-stomp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/kerb-util-2.0.3.jar:/opt/hadoop/share/hadoop/common/lib/curator-client-5.2.0.jar:/opt/hadoop/share/hadoop/common/lib/commons-io-2.16.1.jar:/opt/hadoop/share/hadoop/common/lib/jersey-servlet-1.19.4.jar:/opt/hadoop/share/hadoop/common/lib/slf4j-api-1.7.36.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-redis-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/bcprov-jdk18on-1.78.1.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-classes-kqueue-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-resolver-dns-native-macos-4.1.118.Final-osx-aarch_64.jar:/opt/hadoop/share/hadoop/common/lib/jakarta.activation-api-1.2.1.jar:/opt/hadoop/share/hadoop/common/lib/jetty-xml-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/jetty-util-ajax-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/jackson-core-2.12.7.jar:/opt/hadoop/share/hadoop/common/lib/hadoop-auth-3.4.2.jar:/opt/hadoop/share/hadoop/common/lib/curator-recipes-5.2.0.jar:/opt/hadoop/share/hadoop/common/lib/netty-resolver-dns-classes-macos-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/jackson-annotations-2.12.7.jar:/opt/hadoop/share/hadoop/common/lib/netty-transport-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/netty-codec-haproxy-4.1.118.Final.jar:/opt/hadoop/share/hadoop/common/lib/checker-qual-2.5.2.jar:/opt/hadoop/share/hadoop/common/lib/snappy-java-1.1.10.4.jar:/opt/hadoop/share/hadoop/common/lib/jetty-server-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/common/lib/jersey-json-1.22.0.jar:/opt/hadoop/share/hadoop/common/hadoop-nfs-3.4.2.jar:/opt/hadoop/share/hadoop/common/hadoop-common-3.4.2.jar:/opt/hadoop/share/hadoop/common/hadoop-kms-3.4.2.jar:/opt/hadoop/share/hadoop/common/hadoop-common-3.4.2-tests.jar:/opt/hadoop/share/hadoop/common/hadoop-registry-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs:/opt/hadoop/share/hadoop/hdfs/lib/netty-all-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-http2-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-webapp-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerb-core-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-epoll-4.1.118.Final-linux-aarch_64.jar:/opt/hadoop/share/hadoop/hdfs/lib/stax2-api-4.2.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/metrics-core-3.2.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/jsr311-api-1.1.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/json-simple-1.1.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/j2objc-annotations-1.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-text-1.10.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-xml-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-net-3.9.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/jcip-annotations-1.0-1.jar:/opt/hadoop/share/hadoop/hdfs/lib/httpclient-4.5.13.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-logging-1.3.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/hadoop-shaded-protobuf_3_25-1.4.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-unix-common-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-kqueue-4.1.118.Final-osx-x86_64.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-rxtx-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-configuration2-2.10.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-memcache-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/woodstox-core-5.4.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/dnsjava-3.6.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/jaxb-api-2.2.11.jar:/opt/hadoop/share/hadoop/hdfs/lib/jaxb-impl-2.2.3-1.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-classes-epoll-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-resolver-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-epoll-4.1.118.Final-linux-riscv64.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-kqueue-4.1.118.Final-osx-aarch_64.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-smtp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerby-pkix-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/javax.servlet-api-3.1.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-handler-proxy-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-util-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/jersey-core-1.19.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerby-asn1-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-codec-1.15.jar:/opt/hadoop/share/hadoop/hdfs/lib/jsr305-3.0.2.jar:/opt/hadoop/share/hadoop/hdfs/lib/avro-1.11.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/jackson-databind-2.12.7.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/jsch-0.1.55.jar:/opt/hadoop/share/hadoop/hdfs/lib/nimbus-jose-jwt-9.37.2.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-collections4-4.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/re2j-1.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/zookeeper-jute-3.8.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-common-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerb-crypto-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/jettison-1.5.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-http-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-epoll-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-udt-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-daemon-1.0.13.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-io-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-math3-3.6.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/curator-framework-5.2.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-socks-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/audience-annotations-0.12.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/gson-2.9.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/HikariCP-4.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerby-util-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-dns-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-http-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/zookeeper-3.8.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-sctp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/failureaccess-1.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerby-config-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-resolver-dns-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-cli-1.9.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-handler-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/httpcore-4.4.13.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-lang3-3.17.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/hadoop-shaded-guava-1.4.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/reload4j-1.2.22.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-compress-1.26.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/leveldbjni-all-1.8.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-resolver-dns-native-macos-4.1.118.Final-osx-x86_64.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-security-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-handler-ssl-ocsp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/animal-sniffer-annotations-1.17.jar:/opt/hadoop/share/hadoop/hdfs/lib/guava-27.0-jre.jar:/opt/hadoop/share/hadoop/hdfs/lib/hadoop-annotations-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-native-epoll-4.1.118.Final-linux-x86_64.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-buffer-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/jersey-server-1.19.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-servlet-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-mqtt-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-stomp-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/kerb-util-2.0.3.jar:/opt/hadoop/share/hadoop/hdfs/lib/curator-client-5.2.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/commons-io-2.16.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/jersey-servlet-1.19.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-redis-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-classes-kqueue-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-resolver-dns-native-macos-4.1.118.Final-osx-aarch_64.jar:/opt/hadoop/share/hadoop/hdfs/lib/jakarta.activation-api-1.2.1.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-xml-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-util-ajax-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/jackson-core-2.12.7.jar:/opt/hadoop/share/hadoop/hdfs/lib/hadoop-auth-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/lib/curator-recipes-5.2.0.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-resolver-dns-classes-macos-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/jackson-annotations-2.12.7.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-transport-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/netty-codec-haproxy-4.1.118.Final.jar:/opt/hadoop/share/hadoop/hdfs/lib/checker-qual-2.5.2.jar:/opt/hadoop/share/hadoop/hdfs/lib/snappy-java-1.1.10.4.jar:/opt/hadoop/share/hadoop/hdfs/lib/jetty-server-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/hdfs/lib/jersey-json-1.22.0.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-native-client-3.4.2-tests.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-client-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-rbf-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-3.4.2-tests.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-rbf-3.4.2-tests.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-httpfs-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-nfs-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-client-3.4.2-tests.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-3.4.2.jar:/opt/hadoop/share/hadoop/hdfs/hadoop-hdfs-native-client-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-hs-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-jobclient-3.4.2-tests.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-jobclient-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-core-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-uploader-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-hs-plugins-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-app-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-common-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-shuffle-3.4.2.jar:/opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-client-nativetask-3.4.2.jar:/opt/hadoop/share/hadoop/yarn:/opt/hadoop/share/hadoop/yarn/lib/jna-5.2.0.jar:/opt/hadoop/share/hadoop/yarn/lib/javax-websocket-server-impl-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/stax-ex-1.8.jar:/opt/hadoop/share/hadoop/yarn/lib/websocket-servlet-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/fst-2.50.jar:/opt/hadoop/share/hadoop/yarn/lib/guice-4.2.3.jar:/opt/hadoop/share/hadoop/yarn/lib/jersey-guice-1.19.4.jar:/opt/hadoop/share/hadoop/yarn/lib/aopalliance-1.0.jar:/opt/hadoop/share/hadoop/yarn/lib/istack-commons-runtime-3.0.7.jar:/opt/hadoop/share/hadoop/yarn/lib/jackson-jaxrs-base-2.12.7.jar:/opt/hadoop/share/hadoop/yarn/lib/snakeyaml-2.0.jar:/opt/hadoop/share/hadoop/yarn/lib/txw2-2.3.1.jar:/opt/hadoop/share/hadoop/yarn/lib/jetty-jndi-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/javax.websocket-client-api-1.0.jar:/opt/hadoop/share/hadoop/yarn/lib/guice-servlet-4.2.3.jar:/opt/hadoop/share/hadoop/yarn/lib/jetty-client-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/websocket-common-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/cache-api-1.1.1.jar:/opt/hadoop/share/hadoop/yarn/lib/bcpkix-jdk18on-1.78.1.jar:/opt/hadoop/share/hadoop/yarn/lib/commons-lang-2.6.jar:/opt/hadoop/share/hadoop/yarn/lib/ehcache-3.8.2.jar:/opt/hadoop/share/hadoop/yarn/lib/jakarta.xml.bind-api-2.3.2.jar:/opt/hadoop/share/hadoop/yarn/lib/asm-commons-9.7.1.jar:/opt/hadoop/share/hadoop/yarn/lib/jackson-jaxrs-json-provider-2.12.7.jar:/opt/hadoop/share/hadoop/yarn/lib/websocket-client-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/jaxb-runtime-2.3.1.jar:/opt/hadoop/share/hadoop/yarn/lib/bcutil-jdk18on-1.78.1.jar:/opt/hadoop/share/hadoop/yarn/lib/swagger-annotations-1.5.4.jar:/opt/hadoop/share/hadoop/yarn/lib/objenesis-2.6.jar:/opt/hadoop/share/hadoop/yarn/lib/javax-websocket-client-impl-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/websocket-api-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/jersey-client-1.19.4.jar:/opt/hadoop/share/hadoop/yarn/lib/codemodel-2.6.jar:/opt/hadoop/share/hadoop/yarn/lib/javax.activation-api-1.2.0.jar:/opt/hadoop/share/hadoop/yarn/lib/jsonschema2pojo-core-1.0.2.jar:/opt/hadoop/share/hadoop/yarn/lib/FastInfoset-1.2.15.jar:/opt/hadoop/share/hadoop/yarn/lib/mssql-jdbc-6.2.1.jre7.jar:/opt/hadoop/share/hadoop/yarn/lib/jackson-module-jaxb-annotations-2.12.7.jar:/opt/hadoop/share/hadoop/yarn/lib/asm-tree-9.7.1.jar:/opt/hadoop/share/hadoop/yarn/lib/javax.websocket-api-1.0.jar:/opt/hadoop/share/hadoop/yarn/lib/javax.inject-1.jar:/opt/hadoop/share/hadoop/yarn/lib/websocket-server-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/jetty-annotations-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/lib/jline-3.9.0.jar:/opt/hadoop/share/hadoop/yarn/lib/jetty-plus-9.4.57.v20241219.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-timeline-pluginstorage-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-applications-unmanaged-am-launcher-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-registry-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-applications-mawo-core-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-common-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-resourcemanager-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-globalpolicygenerator-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-tests-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-nodemanager-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-services-core-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-sharedcachemanager-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-client-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-web-proxy-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-router-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-services-api-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-common-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-api-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-server-applicationhistoryservice-3.4.2.jar:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-applications-distributedshell-3.4.2.jar
+STARTUP_MSG:   build = https://github.com/apache/hadoop.git -r 84e8b89ee2ebe6923691205b9e171badde7a495c; compiled by 'ahmarsu' on 2025-08-20T10:30Z
+STARTUP_MSG:   java = 1.8.0_212
+************************************************************/
+2026-12-16 13:25:13 INFO  NameNode:91 - registered UNIX signal handlers for [TERM, HUP, INT]
+2026-12-16 13:25:13 INFO  NameNode:1846 - createNameNode [-format, -force, ]
+2026-12-16 13:25:13 INFO  NameNode:1393 - Formatting using clusterid: CID-431c2e0b-c82d-42a6-a4d6-c84f63ec5008
+2026-12-16 13:25:13 INFO  FSEditLog:238 - Edit logging is async:true
+2026-12-16 13:25:13 INFO  FSNamesystem:869 - KeyProvider: null
+2026-12-16 13:25:13 INFO  FSNamesystem:142 - fsLock is fair: true
+2026-12-16 13:25:13 INFO  FSNamesystem:160 - Detailed lock hold time metrics enabled: false
+2026-12-16 13:25:13 INFO  FSNamesystem:904 - fsOwner                = hadoop (auth:SIMPLE)
+2026-12-16 13:25:13 INFO  FSNamesystem:905 - supergroup             = supergroup
+2026-12-16 13:25:13 INFO  FSNamesystem:906 - isPermissionEnabled    = true
+2026-12-16 13:25:13 INFO  FSNamesystem:907 - isStoragePolicyEnabled = true
+2026-12-16 13:25:13 INFO  FSNamesystem:918 - HA Enabled: false
+2026-12-16 13:25:13 INFO  Util:428 - dfs.datanode.fileio.profiling.sampling.percentage set to 0. Disabling file IO profiling
+2026-12-16 13:25:14 INFO  DatanodeManager:412 - Slow peers collection thread shutdown
+2026-12-16 13:25:14 INFO  DatanodeManager:2182 - dfs.block.invalidate.limit : configured=1000, counted=60, effected=1000
+2026-12-16 13:25:14 INFO  DatanodeManager:320 - dfs.namenode.datanode.registration.ip-hostname-check=true
+2026-12-16 13:25:14 INFO  BlockManager:77 - dfs.namenode.startup.delay.block.deletion.sec is set to 000:00:00:00.000
+2026-12-16 13:25:14 INFO  BlockManager:83 - The block deletion will start around 2026 Dec 16 13:25:14
+2026-12-16 13:25:14 INFO  GSet:408 - Computing capacity for map BlocksMap
+2026-12-16 13:25:14 INFO  GSet:409 - VM type       = 64-bit
+2026-12-16 13:25:14 INFO  GSet:410 - 2.0% max memory 341.5 MB = 6.8 MB
+2026-12-16 13:25:14 INFO  GSet:415 - capacity      = 2^20 = 1048576 entries
+2026-12-16 13:25:14 INFO  BlockManager:5778 - Storage policy satisfier is disabled
+2026-12-16 13:25:14 INFO  BlockManager:696 - dfs.block.access.token.enable = false
+2026-12-16 13:25:14 INFO  BlockManagerSafeMode:656 - Using 1000 as SafeModeMonitor Interval
+2026-12-16 13:25:14 INFO  BlockManagerSafeMode:161 - dfs.namenode.safemode.threshold-pct = 0.999
+2026-12-16 13:25:14 INFO  BlockManagerSafeMode:162 - dfs.namenode.safemode.min.datanodes = 0
+2026-12-16 13:25:14 INFO  BlockManagerSafeMode:164 - dfs.namenode.safemode.extension = 30000
+2026-12-16 13:25:14 INFO  BlockManager:682 - defaultReplication         = 2
+2026-12-16 13:25:14 INFO  BlockManager:683 - maxReplication             = 512
+2026-12-16 13:25:14 INFO  BlockManager:684 - minReplication             = 1
+2026-12-16 13:25:14 INFO  BlockManager:685 - maxReplicationStreams      = 2
+2026-12-16 13:25:14 INFO  BlockManager:686 - redundancyRecheckInterval  = 3000ms
+2026-12-16 13:25:14 INFO  BlockManager:687 - encryptDataTransfer        = false
+2026-12-16 13:25:14 INFO  BlockManager:688 - maxNumBlocksToLog          = 1000
+2026-12-16 13:25:14 INFO  FSDirectory:51 - GLOBAL serial map: bits=29 maxEntries=536870911
+2026-12-16 13:25:14 INFO  FSDirectory:51 - USER serial map: bits=24 maxEntries=16777215
+2026-12-16 13:25:14 INFO  FSDirectory:51 - GROUP serial map: bits=24 maxEntries=16777215
+2026-12-16 13:25:14 INFO  FSDirectory:51 - XATTR serial map: bits=24 maxEntries=16777215
+2026-12-16 13:25:14 INFO  GSet:408 - Computing capacity for map INodeMap
+2026-12-16 13:25:14 INFO  GSet:409 - VM type       = 64-bit
+2026-12-16 13:25:14 INFO  GSet:410 - 1.0% max memory 341.5 MB = 3.4 MB
+2026-12-16 13:25:14 INFO  GSet:415 - capacity      = 2^19 = 524288 entries
+2026-12-16 13:25:14 INFO  FSDirectory:339 - ACLs enabled? true
+2026-12-16 13:25:14 INFO  FSDirectory:343 - POSIX ACL inheritance enabled? true
+2026-12-16 13:25:14 INFO  FSDirectory:347 - XAttrs enabled? true
+2026-12-16 13:25:14 INFO  NameNode:414 - Caching file names occurring more than 10 times
+2026-12-16 13:25:14 INFO  SnapshotManager:163 - Loaded config captureOpenFiles: false, skipCaptureAccessTimeOnlyChange: false, snapshotDiffAllowSnapRootDescendant: true, maxSnapshotFSLimit: 65536, maxSnapshotLimit: 65536
+2026-12-16 13:25:14 INFO  SnapshotManager:176 - dfs.namenode.snapshot.deletion.ordered = false
+2026-12-16 13:25:14 INFO  SnapshotManager:43 - SkipList is disabled
+2026-12-16 13:25:14 INFO  GSet:408 - Computing capacity for map cachedBlocks
+2026-12-16 13:25:14 INFO  GSet:409 - VM type       = 64-bit
+2026-12-16 13:25:14 INFO  GSet:410 - 0.25% max memory 341.5 MB = 874.2 KB
+2026-12-16 13:25:14 INFO  GSet:415 - capacity      = 2^17 = 131072 entries
+2026-12-16 13:25:14 INFO  TopMetrics:76 - NNTop conf: dfs.namenode.top.window.num.buckets = 10
+2026-12-16 13:25:14 INFO  TopMetrics:78 - NNTop conf: dfs.namenode.top.num.users = 10
+2026-12-16 13:25:14 INFO  TopMetrics:80 - NNTop conf: dfs.namenode.top.windows.minutes = 1,5,25
+2026-12-16 13:25:14 INFO  FSNamesystem:1158 - Retry cache on namenode is enabled
+2026-12-16 13:25:14 INFO  FSNamesystem:1166 - Retry cache will use 0.03 of total heap and retry cache entry expiry time is 600000 millis
+2026-12-16 13:25:14 INFO  GSet:408 - Computing capacity for map NameNodeRetryCache
+2026-12-16 13:25:14 INFO  GSet:409 - VM type       = 64-bit
+2026-12-16 13:25:14 INFO  GSet:410 - 0.029999999329447746% max memory 341.5 MB = 104.9 KB
+2026-12-16 13:25:14 INFO  GSet:415 - capacity      = 2^14 = 16384 entries
+2026-12-16 13:25:14 INFO  FSImage:186 - Allocated new BlockPoolId: BP-1223072049-172.18.0.2-1797427514446
+2026-12-16 13:25:14 INFO  Storage:595 - Storage directory /var/lib/hdfs/name has been successfully formatted.
+2026-12-16 13:25:14 INFO  FSImageFormatProtobuf:732 - Saving image file /var/lib/hdfs/name/current/fsimage.ckpt_0000000000000000000 using no compression
+2026-12-16 13:25:14 INFO  FSImageFormatProtobuf:736 - Image file /var/lib/hdfs/name/current/fsimage.ckpt_0000000000000000000 of size 401 bytes saved in 0 seconds .
+2026-12-16 13:25:14 INFO  NNStorageRetentionManager:205 - Going to retain 1 images with txid >= 0
+2026-12-16 13:25:14 INFO  DatanodeManager:412 - Slow peers collection thread shutdown
+2026-12-16 13:25:14 INFO  FSNamesystem:1509 - Stopping services started for active state
+2026-12-16 13:25:14 INFO  FSNamesystem:1613 - Stopping services started for standby state
+2026-12-16 13:25:14 INFO  FSImage:1057 - FSImageSaver clean checkpoint: txid=0 when meet shutdown.
+2026-12-16 13:25:14 INFO  NameNode:822 - SHUTDOWN_MSG: 
+/************************************************************
+SHUTDOWN_MSG: Shutting down NameNode at 45f924351588/172.18.0.2
+************************************************************/
+NameNode metadata VERSION exists.
+[2026-12-16T13:26:02.0745136+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q namenode
+[2026-12-16T13:26:02.2713143+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:26:02.2748924+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:26:02.3669175+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+de8725b6023778bf4a68c0d24de74325142a6d5f04ba5c6a4eadbcd82e22c424 /data
+ /phase3-initialize.sh
+smart-city-data-platform_namenode-metadata /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:02.3873052+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_namenode-metadata
+[2026-12-16T13:26:02.4654508+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:11Z
+[2026-12-16T13:26:02.4675511+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode1
+[2026-12-16T13:26:02.6866248+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:26:02.6888179+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:26:02.7688455+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+e6cf683d93b0750ea4722d789f24c88b00abb2d74dc5f86954422df9eed6e927 /data
+smart-city-data-platform_datanode1-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:02.7703654+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode1-blocks
+[2026-12-16T13:26:02.8521638+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:26:02.8538472+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode2
+[2026-12-16T13:26:03.0676899+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:26:03.0697030+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:26:03.1475628+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+6c16ca9eddda1b5c5ca8da5ed11acc4777e8c2f093044db688dc89ce4f64622c /data
+smart-city-data-platform_datanode2-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:03.1504894+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode2-blocks
+[2026-12-16T13:26:03.2322216+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:26:03.2344079+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode3
+[2026-12-16T13:26:03.4457601+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:26:03.4479068+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:26:03.5308198+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+42abff3e5761cf0869d4dc58cf98e7971dacd2aadf9b7ec694aa959fdaef2998 /data
+smart-city-data-platform_datanode3-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:03.5335689+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode3-blocks
+[2026-12-16T13:26:03.6203377+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:26:34.5858296+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q namenode
+[2026-12-16T13:26:34.8213887+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:26:34.8263850+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:26:34.9083306+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+de8725b6023778bf4a68c0d24de74325142a6d5f04ba5c6a4eadbcd82e22c424 /data
+ /phase3-initialize.sh
+smart-city-data-platform_namenode-metadata /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:34.9186445+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_namenode-metadata
+[2026-12-16T13:26:34.9855037+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:11Z
+[2026-12-16T13:26:34.9876846+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode1
+[2026-12-16T13:26:35.2002813+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:26:35.2013452+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:26:35.2779754+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+e6cf683d93b0750ea4722d789f24c88b00abb2d74dc5f86954422df9eed6e927 /data
+smart-city-data-platform_datanode1-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:35.2801547+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode1-blocks
+[2026-12-16T13:26:35.3564137+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:26:35.3579865+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode2
+[2026-12-16T13:26:35.5781960+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:26:35.5802390+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:26:35.6680826+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+6c16ca9eddda1b5c5ca8da5ed11acc4777e8c2f093044db688dc89ce4f64622c /data
+smart-city-data-platform_datanode2-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:35.6702471+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode2-blocks
+[2026-12-16T13:26:35.7476229+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:26:35.7503217+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode3
+[2026-12-16T13:26:35.9573226+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:26:35.9593469+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:26:36.0360977+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+42abff3e5761cf0869d4dc58cf98e7971dacd2aadf9b7ec694aa959fdaef2998 /data
+smart-city-data-platform_datanode3-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:26:36.0373793+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode3-blocks
+[2026-12-16T13:26:36.1191948+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:26:45.5893094+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 docker image inspect exact reference --format '{{json .Config.Volumes}}'
+[2026-12-16T13:26:45.7444036+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 exit=0 {"/data":{}}
+[2026-12-16T13:26:45.7455313+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635 The five service containers each have the image-declared anonymous /data mount. HDFS namespace and block configuration uses only /var/lib/hdfs, where the four project named volumes are mounted.

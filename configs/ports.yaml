@@ -1,0 +1,6 @@
+bindings:
+  namenode: {host_ip: 127.0.0.1, published: 9870, target: 9870}
+  spark-master: {host_ip: 127.0.0.1, published: 8080, target: 8080}
+  kafka: {host_ip: 127.0.0.1, published: 29092, target: 29092}
+  flink-jobmanager: {host_ip: 127.0.0.1, published: 8081, target: 8081}
+  dashboard: {host_ip: 127.0.0.1, published: 8501, target: 8501}

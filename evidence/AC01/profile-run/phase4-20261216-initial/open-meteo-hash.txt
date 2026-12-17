@@ -1,0 +1,4 @@
+{
+  "raw_sha256": "a63803cf9ee827de4d76327f262d9f2a78f87b849d20ed5f919c929a6a38f66e",
+  "logical_sha256": "7c4fe3bd6ef8afc3c3221c71eea5de61e2194dfa3b7581b4af3b976499a3d18a"
+}

@@ -1,0 +1,52 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:31:08.5776525+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs fsck /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin -files -blocks -locations
+[2026-12-16T13:31:11.1510970+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Connecting to namenode via http://namenode:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Fdata%2Fbronze%2F_storage_test%2Fphase3-163c3cffa6c949519d21812c9b8b98b7%2Fmulti-block-test.bin
+FSCK started by hadoop (auth:SIMPLE) from /172.18.0.2 for path /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin at Wed Dec 16 13:31:10 UTC 2026
+
+/data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin 3145728 bytes, replicated: replication=2, 3 block(s):  OK
+0. BP-1223072049-172.18.0.2-1797427514446:blk_1073741825_1001 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK]]
+1. BP-1223072049-172.18.0.2-1797427514446:blk_1073741826_1002 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK]]
+2. BP-1223072049-172.18.0.2-1797427514446:blk_1073741827_1003 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	3145728 B
+ Total files:	1
+ Total blocks (validated):	3 (avg. block size 1048576 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 16 13:31:10 UTC 2026 in 2 milliseconds
+
+
+The filesystem under path '/data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin' is HEALTHY

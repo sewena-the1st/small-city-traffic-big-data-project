@@ -1,0 +1,260 @@
+﻿[2026-12-16T13:25:36.7923045+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:25:37.8289001+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:25:37.8305204+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey dfs.replication
+[2026-12-16T13:25:38.8759601+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:25:38.8770418+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:25:40.0966919+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:25:40.0998461+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:25:41.5642037+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:25:41.5663993+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:41.9105642+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:41.9185986+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:25:43.1674660+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:25:43.1692002+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey dfs.replication
+[2026-12-16T13:25:44.3598415+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:25:44.3612950+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:25:45.4264431+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:25:45.4284948+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:25:46.5759602+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:25:46.5776009+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:46.8421903+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:46.8451882+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:25:47.8913900+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:25:47.8934683+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey dfs.replication
+[2026-12-16T13:25:48.9624421+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:25:48.9651019+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:25:50.0885343+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:25:50.0901772+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:25:51.1598996+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:25:51.1613253+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:51.5031642+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:51.5058676+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:25:52.5756735+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:25:52.5773620+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey dfs.replication
+[2026-12-16T13:25:53.6240126+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:25:53.6257294+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:25:54.7125813+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:25:54.7146064+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:25:55.9681444+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:25:55.9696973+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:56.3549864+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:25:56.3560024+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:25:57.7121189+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:25:57.7151241+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey dfs.replication
+[2026-12-16T13:25:59.0896253+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:25:59.0911676+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:26:00.2929106+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:26:00.2940012+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:26:01.3403965+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:26:01.3423976+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:01.6180092+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:10.3611237+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:26:11.4745976+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:26:11.4776205+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey dfs.replication
+[2026-12-16T13:26:12.7063028+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:26:12.7083010+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:26:13.7435230+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:26:13.7456671+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:26:14.8253661+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:26:14.8274962+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T namenode sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:15.0874701+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:15.0915482+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:26:16.2828453+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:26:16.2849531+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey dfs.replication
+[2026-12-16T13:26:17.4105762+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:26:17.4125743+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:26:18.4856853+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:26:18.4871011+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:26:19.4952993+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:26:19.4974243+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode1 sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:19.7752597+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:19.7876367+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:26:20.7858451+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:26:20.7875090+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey dfs.replication
+[2026-12-16T13:26:21.8419991+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:26:21.8435991+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:26:23.0652782+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:26:23.0682772+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:26:24.3963107+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:26:24.3978729+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode2 sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:24.6902574+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:24.6912541+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:26:25.6923564+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:26:25.6933605+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey dfs.replication
+[2026-12-16T13:26:26.7164464+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:26:26.7186221+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:26:27.7434491+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:26:27.7464483+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:26:28.8410221+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:26:28.8426569+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T datanode3 sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:29.1043056+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:29.1053175+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey fs.defaultFS
+[2026-12-16T13:26:30.4035975+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+hdfs://namenode:8020
+[2026-12-16T13:26:30.4056061+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey dfs.replication
+[2026-12-16T13:26:31.5999940+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2
+[2026-12-16T13:26:31.6015934+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey dfs.namenode.name.dir
+[2026-12-16T13:26:32.6342601+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/name
+[2026-12-16T13:26:32.6378450+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs getconf -confKey dfs.datanode.data.dir
+[2026-12-16T13:26:33.9011007+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+file:///var/lib/hdfs/blocks
+[2026-12-16T13:26:33.9031644+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client sha256sum /opt/hadoop/etc/hadoop/core-site.xml /opt/hadoop/etc/hadoop/hdfs-site.xml
+[2026-12-16T13:26:34.1992710+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+7b5c87e34fe19c630d1e7379ed390369a7fc57c38f7e181919176fbe15cc93a5  /opt/hadoop/etc/hadoop/core-site.xml
+a447fd8ee013881a568ca1f6a694ce9e5c983dfefb2bb87cd1d79289627e37d2  /opt/hadoop/etc/hadoop/hdfs-site.xml

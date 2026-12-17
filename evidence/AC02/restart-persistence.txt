@@ -1,0 +1,729 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:31:36.3490453+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q namenode
+[2026-12-16T13:31:36.5703257+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:31:36.5804649+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:31:36.6549948+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+de8725b6023778bf4a68c0d24de74325142a6d5f04ba5c6a4eadbcd82e22c424 /data
+ /phase3-initialize.sh
+smart-city-data-platform_namenode-metadata /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:31:36.6674899+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_namenode-metadata
+[2026-12-16T13:31:36.7386956+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:11Z
+[2026-12-16T13:31:36.7414514+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode1
+[2026-12-16T13:31:37.0022036+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:31:37.0053429+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:31:37.1043716+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+e6cf683d93b0750ea4722d789f24c88b00abb2d74dc5f86954422df9eed6e927 /data
+smart-city-data-platform_datanode1-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:31:37.1065602+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode1-blocks
+[2026-12-16T13:31:37.2115969+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:31:37.2136614+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode2
+[2026-12-16T13:31:37.4269510+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:31:37.4285917+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:31:37.5139390+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+6c16ca9eddda1b5c5ca8da5ed11acc4777e8c2f093044db688dc89ce4f64622c /data
+smart-city-data-platform_datanode2-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:31:37.5154889+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode2-blocks
+[2026-12-16T13:31:37.5865361+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:31:37.5881901+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode3
+[2026-12-16T13:31:37.8047017+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:31:37.8057039+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:31:37.8831862+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+42abff3e5761cf0869d4dc58cf98e7971dacd2aadf9b7ec694aa959fdaef2998 /data
+smart-city-data-platform_datanode3-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:31:37.8852015+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode3-blocks
+[2026-12-16T13:31:37.9578928+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:31:37.9696531+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/bronze
+[2026-12-16T13:31:40.1486980+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:40.1502330+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/silver
+[2026-12-16T13:31:42.3662360+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:42.3678836+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/gold
+[2026-12-16T13:31:44.7391251+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:44.7413530+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/quarantine
+[2026-12-16T13:31:47.0712762+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:47.0735408+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/rejected
+[2026-12-16T13:31:49.4210950+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:49.4231887+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/products
+[2026-12-16T13:31:51.6415799+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:51.6425878+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/stream
+[2026-12-16T13:31:53.7943862+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:53.7981434+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/checkpoints
+[2026-12-16T13:31:56.0027241+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:56.0152033+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -ls -R /data
+[2026-12-16T13:31:58.1728309+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+drwxrwx---+  - hadoop supergroup          0 2026-12-16 13:29 /data/bronze
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:26 /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:29 /data/bronze/_storage_test
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:29 /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7
+-rw-rw----+  2 ingestion supergroup    3145728 2026-12-16 13:29 /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:29 /data/checkpoints
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:29 /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/gold
+drwxrwx---+  - batch     supergroup          0 2026-12-16 13:27 /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/products
+drwxrwx---+  - publisher supergroup          0 2026-12-16 13:28 /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/quarantine
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/rejected
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:28 /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/silver
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/stream
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:28 /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:31:58.1798275+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=approved_reader hadoop-client hdfs dfs -get /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin /phase3-test/phase3-163c3cffa6c949519d21812c9b8b98b7-before-restart-10514541f2df4c24bfc92a80ad15e1c9.bin
+[2026-12-16T13:32:01.4570394+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:32:01.5269966+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Get-FileHash -Algorithm SHA256 source=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745 downloaded=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745 stage=before-restart
+[2026-12-16T13:32:01.5293103+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs fsck /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin -files -blocks -locations
+[2026-12-16T13:32:03.8506936+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Connecting to namenode via http://namenode:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Fdata%2Fbronze%2F_storage_test%2Fphase3-163c3cffa6c949519d21812c9b8b98b7%2Fmulti-block-test.bin
+FSCK started by hadoop (auth:SIMPLE) from /172.18.0.2 for path /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin at Wed Dec 16 13:32:03 UTC 2026
+
+/data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin 3145728 bytes, replicated: replication=2, 3 block(s):  OK
+0. BP-1223072049-172.18.0.2-1797427514446:blk_1073741825_1001 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-125a29fc-26b2-40bd-b9f8-fcfe98081b69,DISK]]
+1. BP-1223072049-172.18.0.2-1797427514446:blk_1073741826_1002 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK]]
+2. BP-1223072049-172.18.0.2-1797427514446:blk_1073741827_1003 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	3145728 B
+ Total files:	1
+ Total blocks (validated):	3 (avg. block size 1048576 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 16 13:32:03 UTC 2026 in 2 milliseconds
+
+
+The filesystem under path '/data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin' is HEALTHY
+[2026-12-16T13:32:03.8537960+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage stop namenode datanode1 datanode2 datanode3
+[2026-12-16T13:32:08.9789437+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ Container smart-city-data-platform-datanode2-1 Stopping 
+ Container smart-city-data-platform-datanode1-1 Stopping 
+ Container smart-city-data-platform-datanode3-1 Stopping 
+ Container smart-city-data-platform-datanode1-1 Stopped 
+ Container smart-city-data-platform-datanode2-1 Stopped 
+ Container smart-city-data-platform-datanode3-1 Stopped 
+ Container smart-city-data-platform-namenode-1 Stopping 
+ Container smart-city-data-platform-namenode-1 Stopped 
+[2026-12-16T13:32:08.9847616+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage start namenode datanode1 datanode2 datanode3
+[2026-12-16T13:32:18.4838997+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ Container smart-city-data-platform-namenode-1 Starting 
+ Container smart-city-data-platform-namenode-1 Started 
+ Container smart-city-data-platform-namenode-1 Waiting 
+ Container smart-city-data-platform-namenode-1 Healthy 
+ Container smart-city-data-platform-datanode3-1 Starting 
+ Container smart-city-data-platform-datanode2-1 Starting 
+ Container smart-city-data-platform-datanode1-1 Starting 
+ Container smart-city-data-platform-datanode3-1 Started 
+ Container smart-city-data-platform-datanode2-1 Started 
+ Container smart-city-data-platform-datanode1-1 Started 
+[2026-12-16T13:32:18.4918107+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:32:22.6256486+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+Configured Capacity: 0 (0 B)
+Present Capacity: 0 (0 B)
+DFS Remaining: 0 (0 B)
+DFS Used: 0 (0 B)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+[2026-12-16T13:32:22.6287229+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -safemode get
+[2026-12-16T13:32:25.2772382+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+[2026-12-16T13:32:30.2913225+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:32:32.5687197+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057367216170 (2.78 TB)
+DFS Remaining: 3057360801792 (2.78 TB)
+DFS Used: 6414378 (6.12 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 2138126 (2.04 MB)
+Non DFS Used: 6986416114 (6.51 GB)
+DFS Remaining: 1019120267264 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:29 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 2
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 3194901 (3.05 MB)
+Non DFS Used: 6985359339 (6.51 GB)
+DFS Remaining: 1019120267264 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:29 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 3
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 1081351 (1.03 MB)
+Non DFS Used: 6987472889 (6.51 GB)
+DFS Remaining: 1019120267264 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:29 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 1
+
+
+[2026-12-16T13:32:32.5707222+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -safemode get
+[2026-12-16T13:32:34.9408571+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+[2026-12-16T13:32:39.9448832+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:32:42.3050013+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057367150634 (2.78 TB)
+DFS Remaining: 3057360736256 (2.78 TB)
+DFS Used: 6414378 (6.12 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 2138126 (2.04 MB)
+Non DFS Used: 6986448882 (6.51 GB)
+DFS Remaining: 1019120234496 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:41 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 2
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 3194901 (3.05 MB)
+Non DFS Used: 6985392107 (6.51 GB)
+DFS Remaining: 1019120234496 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:41 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 3
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 1081351 (1.03 MB)
+Non DFS Used: 6987505657 (6.51 GB)
+DFS Remaining: 1019120234496 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:41 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 1
+
+
+[2026-12-16T13:32:42.3090047+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -safemode get
+[2026-12-16T13:32:44.4583469+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+[2026-12-16T13:32:49.4666890+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:32:52.1346807+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is ON
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057367007274 (2.78 TB)
+DFS Remaining: 3057360592896 (2.78 TB)
+DFS Used: 6414378 (6.12 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 2138126 (2.04 MB)
+Non DFS Used: 6986485746 (6.51 GB)
+DFS Remaining: 1019120197632 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:50 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 2
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 3194901 (3.05 MB)
+Non DFS Used: 6985428971 (6.51 GB)
+DFS Remaining: 1019120197632 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:50 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 3
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 1081351 (1.03 MB)
+Non DFS Used: 6987542521 (6.51 GB)
+DFS Remaining: 1019120197632 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:32:50 UTC 2026
+Last Block Report: Wed Dec 16 13:32:23 UTC 2026
+Num of Blocks: 1
+
+
+[2026-12-16T13:32:52.1367650+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -safemode get
+[2026-12-16T13:32:54.4327271+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is OFF
+[2026-12-16T13:32:54.4343659+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/bronze
+[2026-12-16T13:32:56.7692923+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:32:56.7703235+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/silver
+[2026-12-16T13:32:58.9436447+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:32:58.9457986+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/gold
+[2026-12-16T13:33:01.2919902+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:01.2949916+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/quarantine
+[2026-12-16T13:33:03.5192603+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:03.5212682+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/rejected
+[2026-12-16T13:33:05.8135854+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:05.8155909+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/products
+[2026-12-16T13:33:08.1736350+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:08.1758881+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/stream
+[2026-12-16T13:33:10.4754539+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:10.4774535+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -d /data/checkpoints
+[2026-12-16T13:33:12.8167863+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:12.8192788+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -ls -R /data
+[2026-12-16T13:33:15.5857019+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+drwxrwx---+  - hadoop supergroup          0 2026-12-16 13:29 /data/bronze
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:26 /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:29 /data/bronze/_storage_test
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:29 /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7
+-rw-rw----+  2 ingestion supergroup    3145728 2026-12-16 13:29 /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:29 /data/checkpoints
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:29 /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/gold
+drwxrwx---+  - batch     supergroup          0 2026-12-16 13:27 /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/products
+drwxrwx---+  - publisher supergroup          0 2026-12-16 13:28 /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/quarantine
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/rejected
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:28 /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/silver
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/stream
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:28 /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:33:15.5877023+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=approved_reader hadoop-client hdfs dfs -get /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin /phase3-test/phase3-163c3cffa6c949519d21812c9b8b98b7-after-restart-eec01a55ef4a47aa998f20c88d071ae8.bin
+[2026-12-16T13:33:19.5214964+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:33:19.5389368+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Get-FileHash -Algorithm SHA256 source=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745 downloaded=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745 stage=after-restart
+[2026-12-16T13:33:19.5409433+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs fsck /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin -files -blocks -locations
+[2026-12-16T13:33:22.7799365+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Connecting to namenode via http://namenode:9870/fsck?ugi=hadoop&files=1&blocks=1&locations=1&path=%2Fdata%2Fbronze%2F_storage_test%2Fphase3-163c3cffa6c949519d21812c9b8b98b7%2Fmulti-block-test.bin
+FSCK started by hadoop (auth:SIMPLE) from /172.18.0.2 for path /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin at Wed Dec 16 13:33:22 UTC 2026
+
+/data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin 3145728 bytes, replicated: replication=2, 3 block(s):  OK
+0. BP-1223072049-172.18.0.2-1797427514446:blk_1073741825_1001 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-125a29fc-26b2-40bd-b9f8-fcfe98081b69,DISK]]
+1. BP-1223072049-172.18.0.2-1797427514446:blk_1073741826_1002 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK], DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK]]
+2. BP-1223072049-172.18.0.2-1797427514446:blk_1073741827_1003 len=1048576 Live_repl=2  [DatanodeInfoWithStorage[172.18.0.4:9866,DS-9447a04e-466b-4d42-b73f-8cc029cd31a6,DISK], DatanodeInfoWithStorage[172.18.0.5:9866,DS-149bb956-a58c-4d9a-b8b1-16ea73d5c442,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	3145728 B
+ Total files:	1
+ Total blocks (validated):	3 (avg. block size 1048576 B)
+ Minimally replicated blocks:	3 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Wed Dec 16 13:33:22 UTC 2026 in 22 milliseconds
+
+
+The filesystem under path '/data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin' is HEALTHY
+[2026-12-16T13:33:22.9989645+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q namenode
+[2026-12-16T13:33:23.2257030+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:33:23.2277051+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" c70363c9466fa2101d7e91a623b7661fbafdad94ed4c97d2265b1a67f2f63100
+[2026-12-16T13:33:23.3179836+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+de8725b6023778bf4a68c0d24de74325142a6d5f04ba5c6a4eadbcd82e22c424 /data
+ /phase3-initialize.sh
+smart-city-data-platform_namenode-metadata /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:33:23.3189826+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_namenode-metadata
+[2026-12-16T13:33:23.4090590+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:11Z
+[2026-12-16T13:33:23.4119194+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode1
+[2026-12-16T13:33:23.6466680+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:33:23.6494423+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" f351c3c90a3038c5d191fea18f8dbfe7aecdbf1c57d0f0614de541399097c6bc
+[2026-12-16T13:33:23.7478832+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+e6cf683d93b0750ea4722d789f24c88b00abb2d74dc5f86954422df9eed6e927 /data
+smart-city-data-platform_datanode1-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:33:23.7503482+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode1-blocks
+[2026-12-16T13:33:23.8358989+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:33:23.8371894+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode2
+[2026-12-16T13:33:24.0615790+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:33:24.0625818+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ba16e876c5e35170833677a3c304c51325ba0d9c266aeeab9c50f6f093005816
+[2026-12-16T13:33:24.1467744+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+6c16ca9eddda1b5c5ca8da5ed11acc4777e8c2f093044db688dc89ce4f64622c /data
+smart-city-data-platform_datanode2-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:33:24.1501723+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode2-blocks
+[2026-12-16T13:33:24.2310131+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z
+[2026-12-16T13:33:24.2332017+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage ps -q datanode3
+[2026-12-16T13:33:24.4732426+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:33:24.4752458+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker inspect --format "{{range .Mounts}}{{.Name}} {{.Destination}}{{println}}{{end}}" ee3860c4ac59816beb731d42bba02e9819039d8799a6edb95fcc3600e0d75dee
+[2026-12-16T13:33:24.5946021+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+42abff3e5761cf0869d4dc58cf98e7971dacd2aadf9b7ec694aa959fdaef2998 /data
+smart-city-data-platform_datanode3-blocks /var/lib/hdfs
+ /opt/hadoop/etc/hadoop/core-site.xml
+ /opt/hadoop/etc/hadoop/hdfs-site.xml
+
+[2026-12-16T13:33:24.5976173+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker volume inspect --format {{.CreatedAt}} smart-city-data-platform_datanode3-blocks
+[2026-12-16T13:33:24.7097491+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+2026-12-16T13:25:15Z

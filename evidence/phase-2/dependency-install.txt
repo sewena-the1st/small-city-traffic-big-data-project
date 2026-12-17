@@ -1,0 +1,20 @@
+Phase 2 Windows AMD64 / CPython 3.12 dependency installation, 2026-12-14
+
+COMMAND py -3.12 -m venv .venv
+EXIT 0 — venv created by the ordinary-account command. A previous sandbox attempt had no py launcher on PATH.
+
+COMMAND .\.venv\Scripts\python.exe -m pip list --format=freeze
+EXIT 0 — pip==25.0.1 was the only initial distribution.
+
+COMMAND .\.venv\Scripts\python.exe -m pip install --dry-run --only-binary=:all: --report .venv/resolve.json --requirement requirements-dev.txt
+EXIT 1 — initial Streamlit 1.51.0 requires pyarrow<22 and >=7.0, conflicting with pyarrow==22.0.0.
+REMEDIATION — set direct PyArrow pin to 21.0.0. Slow serial retry was stopped while downloading PyArrow. No packages were installed by either dry run. Downloaded 44 PyPI wheels in parallel into the ignored .venv/wheelhouse and checked each SHA-256 against PyPI metadata.
+
+COMMAND .\.venv\Scripts\python.exe -m pip install --dry-run --no-index --find-links .venv/wheelhouse --report .venv/offline.json --requirement requirements-dev.txt
+EXIT 0 — resolved 44 distributions. Wrote exact versions and wheel SHA-256 hashes to requirements.lock.txt.
+
+COMMAND .\.venv\Scripts\python.exe -m pip install --requirement requirements.lock.txt
+PIP_NO_INDEX=1 and PIP_FIND_LINKS=.venv/wheelhouse for the install process.
+EXIT 0
+Successfully installed GitPython-3.2.1 Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.3 Pygments-2.21.0 altair-5.5.0 attrs-26.1.0 blinker-1.9.0 cachetools-6.2.6 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 colorama-0.4.6 confluent-kafka-2.12.2 gitdb-4.0.12 idna-3.22 iniconfig-2.3.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 narwhals-2.31.0 numpy-2.5.5 packaging-25.0 pandas-2.3.3 pillow-12.0.0 pluggy-1.7.0 protobuf-6.33.6 pyarrow-21.0.0 pydeck-0.9.4 pytest-9.0.1 python-dateutil-4.0.0 pytz-2026.6 referencing-0.37.0 requests-2.32.5 rpds-py-2026.9.1 ruff-0.14.5 smmap-5.0.3 streamlit-1.51.0 tenacity-9.2.1 toml-0.10.2 tornado-6.6.2 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 watchdog-6.0.0
+

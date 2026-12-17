@@ -1,0 +1,116 @@
+[
+  {
+    "field": "VendorID",
+    "type": "int32",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "tpep_pickup_datetime",
+    "type": "timestamp[us]",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "tpep_dropoff_datetime",
+    "type": "timestamp[us]",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "passenger_count",
+    "type": "int64",
+    "nullable": true,
+    "null_count": 140162
+  },
+  {
+    "field": "trip_distance",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "RatecodeID",
+    "type": "int64",
+    "nullable": true,
+    "null_count": 140162
+  },
+  {
+    "field": "store_and_fwd_flag",
+    "type": "large_string",
+    "nullable": true,
+    "null_count": 140162
+  },
+  {
+    "field": "PULocationID",
+    "type": "int32",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "DOLocationID",
+    "type": "int32",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "payment_type",
+    "type": "int64",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "fare_amount",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "extra",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "mta_tax",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "tip_amount",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "tolls_amount",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "improvement_surcharge",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "total_amount",
+    "type": "double",
+    "nullable": true,
+    "null_count": 0
+  },
+  {
+    "field": "congestion_surcharge",
+    "type": "double",
+    "nullable": true,
+    "null_count": 140162
+  },
+  {
+    "field": "Airport_fee",
+    "type": "double",
+    "nullable": true,
+    "null_count": 140162
+  }
+]

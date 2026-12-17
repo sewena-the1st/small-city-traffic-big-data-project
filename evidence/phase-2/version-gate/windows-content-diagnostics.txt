@@ -1,0 +1,48 @@
+Phase 2 Spark version gate — Windows content-host follow-up, 2026-12-14
+
+Windows resolved A and AAAA records for the Docker content endpoint and reached TCP 443. HTTPS at the content host root returned HTTP 403, which verifies endpoint reachability only. The request did not use a signed blob URL and does not test Docker daemon DNS or permission to fetch an image layer. Proxy indicators below omit all addresses and credential values. No settings changed.
+
+COMMAND Resolve-DnsName production.cloudfront.docker.com -Type A
+
+Name                              Type IPAddress     NameHost                     
+----                              ---- ---------     --------                     
+production.cloudfront.docker.com CNAME               d3ipk8a4rcghwr.cloudfront.net
+d3ipk8a4rcghwr.cloudfront.net        A 3.169.231.59                               
+d3ipk8a4rcghwr.cloudfront.net        A 3.169.231.110                              
+d3ipk8a4rcghwr.cloudfront.net        A 3.169.231.85                               
+d3ipk8a4rcghwr.cloudfront.net        A 3.169.231.90                               
+
+
+
+OUTCOME PowerShell success (no native exit code)
+COMMAND Resolve-DnsName production.cloudfront.docker.com -Type AAAA
+
+Name                              Type IPAddress                            NameHost                     
+----                              ---- ---------                            --------                     
+production.cloudfront.docker.com CNAME                                      d3ipk8a4rcghwr.cloudfront.net
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:3800:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:b800:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:2a00:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:8e00:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:6c00:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:a400:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:ba00:9:4855:aac0:93a1                              
+d3ipk8a4rcghwr.cloudfront.net     AAAA 2600:9000:2864:ae00:9:4855:aac0:93a1                              
+
+
+
+OUTCOME PowerShell success (no native exit code)
+COMMAND Test-NetConnection production.cloudfront.docker.com -Port 443
+
+ComputerName                     RemoteAddress RemotePort TcpTestSucceeded
+------------                     ------------- ---------- ----------------
+production.cloudfront.docker.com 3.169.231.90         443             True
+
+
+
+OUTCOME PowerShell cmdlet completed (no native exit code)
+COMMAND Invoke-WebRequest -Uri https://production.cloudfront.docker.com/ -UseBasicParsing
+HTTP 403
+COMMAND Windows configured proxy indicators (values redacted)
+{"UserManualProxyEnabled":false,"UserPacUrlPresent":false,"ProcessHTTPSProxyPresent":false}
+

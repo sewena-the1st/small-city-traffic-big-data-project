@@ -1,0 +1,11 @@
+﻿UTC 2026-12-16T14:08:44.8505797+00:00
+.venv/Scripts/python.exe -m pytest -q tests/unit
+exit=0
+...................................                                      [100%]
+35 passed in 1.21s
+git check-ignore controlled paths
+exit=0
+data/restricted/kitti/images/000000.png
+data/restricted/kitti/labels/000000.txt
+data/restricted/kitti/README.local.md
+git ls-files -- data/restricted: no tracked assets.

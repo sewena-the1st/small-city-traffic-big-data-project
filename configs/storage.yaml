@@ -1,0 +1,14 @@
+status: PROPOSED
+default_filesystem: hdfs://namenode:8020
+replication: 2
+layers:
+  bronze: /data/bronze
+  silver: /data/silver
+  gold: /data/gold
+  quarantine: /data/quarantine
+  rejected: /data/rejected
+  products: /data/products
+  checkpoints: /data/checkpoints
+local_data_policy:
+  track_bulk_data: false
+  track_restricted_images: false

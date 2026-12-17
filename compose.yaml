@@ -1,0 +1,267 @@
+name: ${COMPOSE_PROJECT_NAME:-smart-city-data-platform}
+
+x-runtime: &runtime
+  platform: linux/amd64
+  networks: [platform]
+  restart: "no"
+
+x-hadoop: &hadoop
+  <<: *runtime
+  image: docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+  entrypoint: ["/usr/local/bin/dumb-init", "--"]
+  environment:
+    HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+    HADOOP_HEAPSIZE_MAX: "384"
+
+x-datanode: &datanode
+  <<: *hadoop
+  profiles: [storage]
+  user: "0:0"
+  mem_limit: 640m
+  depends_on:
+    namenode:
+      condition: service_healthy
+  command:
+    - /bin/sh
+    - -ec
+    - |
+      install -d -o hadoop -g "$$(id -gn hadoop)" /var/lib/hdfs/blocks
+      exec su -p -s /bin/sh hadoop -c 'exec hdfs datanode'
+
+x-spark: &spark
+  <<: *runtime
+  image: docker.io/apache/spark:3.5.8-scala2.12-java17-python3-ubuntu@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e
+  environment:
+    SPARK_DAEMON_MEMORY: 384m
+    SPARK_LOCAL_DIRS: /opt/spark/work-dir
+    HADOOP_CONF_DIR: /project/configs/hadoop
+    PYSPARK_PYTHON: python3
+    PYSPARK_DRIVER_PYTHON: python3
+
+x-worker: &worker
+  <<: *spark
+  profiles: [batch]
+  mem_limit: 1280m
+  depends_on:
+    spark-master:
+      condition: service_healthy
+  command:
+    - /opt/spark/bin/spark-class
+    - org.apache.spark.deploy.worker.Worker
+    - --cores
+    - "1"
+    - --memory
+    - 768m
+    - spark://spark-master:7077
+
+x-flink: &flink
+  <<: *runtime
+  image: docker.io/library/flink:1.20.3-scala_2.12-java17@sha256:1d9abf0e8338f0dbb8d5a41a6cddb152779d17b7568845e03ea576f571fd0c05
+  profiles: [stream]
+  user: "0:0"
+  mem_limit: 1280m
+  entrypoint: ["/bin/bash", "-ec"]
+  environment:
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: flink-jobmanager
+      jobmanager.memory.process.size: 1024m
+      taskmanager.memory.process.size: 1024m
+      taskmanager.numberOfTaskSlots: 1
+      parallelism.default: 1
+      state.checkpoints.dir: file:///var/flink/checkpoints
+      state.savepoints.dir: file:///var/flink/savepoints
+  volumes:
+    - flink-checkpoints:/var/flink/checkpoints
+    - flink-savepoints:/var/flink/savepoints
+
+services:
+  namenode:
+    <<: *hadoop
+    profiles: [storage]
+    user: "0:0"
+    mem_limit: 768m
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        if ! test -f /var/lib/hdfs/name/current/VERSION; then
+          printf '%s\n' 'Phase 3 must initialise the NameNode metadata before startup.' >&2
+          exit 1
+        fi
+        exec su -p -s /bin/sh hadoop -c 'exec hdfs namenode'
+    ports:
+      - "127.0.0.1:${HDFS_UI_PORT:-9870}:9870"
+    volumes:
+      - namenode-metadata:/var/lib/hdfs
+      - ./configs/hadoop/initialize-namenode.sh:/phase3-initialize.sh:ro
+      - ./configs/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    healthcheck:
+      test: ["CMD", "hdfs", "dfsadmin", "-safemode", "get"]
+      interval: 15s
+      timeout: 8s
+      retries: 8
+      start_period: 25s
+
+  datanode1:
+    hostname: datanode1
+    <<: *datanode
+    volumes:
+      - datanode1-blocks:/var/lib/hdfs
+      - ./configs/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode2:
+    hostname: datanode2
+    <<: *datanode
+    volumes:
+      - datanode2-blocks:/var/lib/hdfs
+      - ./configs/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+  datanode3:
+    hostname: datanode3
+    <<: *datanode
+    volumes:
+      - datanode3-blocks:/var/lib/hdfs
+      - ./configs/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+
+  hadoop-client:
+    <<: *hadoop
+    profiles: [storage, tools]
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./configs/hadoop/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hadoop/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./data/local:/phase3-test
+
+  spark-master:
+    <<: *spark
+    profiles: [batch]
+    mem_limit: 768m
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    ports:
+      - "127.0.0.1:${SPARK_UI_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -ec 'exec 3<>/dev/tcp/spark-master/7077'"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+  spark-worker1:
+    <<: *worker
+    volumes:
+      - spark-worker1-work:/opt/spark/work-dir
+      - ./configs/hadoop:/project/configs/hadoop:ro
+  spark-worker2:
+    <<: *worker
+    volumes:
+      - spark-worker2-work:/opt/spark/work-dir
+      - ./configs/hadoop:/project/configs/hadoop:ro
+  spark-client:
+    <<: *spark
+    profiles: [tools]
+    mem_limit: 1280m
+    command: ["/opt/spark/bin/spark-submit", "--version"]
+    volumes:
+      - spark-client-work:/opt/spark/work-dir
+      - ./configs/hadoop:/project/configs/hadoop:ro
+      - ./src:/project/src:ro
+
+  kafka:
+    <<: *runtime
+    image: docker.io/apache/kafka:3.9.2@sha256:f5f8605794dce59d1d566f63667682771c2fec9e96088b0d6a5ef0f8476dd4b2
+    profiles: [stream]
+    mem_limit: 1280m
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://127.0.0.1:${KAFKA_HOST_PORT:-29092}
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx640m
+    ports:
+      - "127.0.0.1:${KAFKA_HOST_PORT:-29092}:29092"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "kafka:9092"]
+      interval: 20s
+      timeout: 10s
+      retries: 6
+      start_period: 40s
+
+  flink-jobmanager:
+    <<: *flink
+    command:
+      - |
+        chown flink:flink /var/flink/checkpoints /var/flink/savepoints
+        exec /docker-entrypoint.sh jobmanager
+    ports:
+      - "127.0.0.1:${FLINK_UI_PORT:-8081}:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -ec 'exec 3<>/dev/tcp/flink-jobmanager/8081'"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+  flink-taskmanager:
+    <<: *flink
+    depends_on:
+      flink-jobmanager:
+        condition: service_healthy
+    command:
+      - |
+        chown flink:flink /var/flink/checkpoints /var/flink/savepoints
+        exec /docker-entrypoint.sh taskmanager
+
+  python-tools:
+    <<: *runtime
+    image: docker.io/library/python:3.12.12-slim-bookworm@sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301
+    profiles: [tools]
+    working_dir: /project
+    command: ["python", "--version"]
+    volumes:
+      - ./src:/project/src:ro
+      - ./configs:/project/configs:ro
+
+  dashboard:
+    <<: *runtime
+    image: docker.io/library/python:3.12.12-slim-bookworm@sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301
+    profiles: [dashboard-disabled]
+    command: ["python", "-c", "raise SystemExit('Dashboard becomes available in Phase 12')"]
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+
+networks:
+  platform:
+    driver: bridge
+
+volumes:
+  namenode-metadata:
+  datanode1-blocks:
+  datanode2-blocks:
+  datanode3-blocks:
+  spark-worker1-work:
+  spark-worker2-work:
+  spark-client-work:
+  kafka-data:
+  flink-checkpoints:
+  flink-savepoints:
+

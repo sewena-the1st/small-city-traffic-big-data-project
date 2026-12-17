@@ -1,0 +1,7 @@
+{
+  "repeated_hours": "UNKNOWN",
+  "extra_timestamp_rows": "UNKNOWN",
+  "conflicting_hours": "UNKNOWN",
+  "conflict_examples": "UNKNOWN",
+  "repeated_hour_examples": "UNKNOWN"
+}

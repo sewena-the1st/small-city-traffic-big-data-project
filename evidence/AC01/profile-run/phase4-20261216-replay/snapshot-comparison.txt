@@ -1,0 +1,7 @@
+2026-12-16T13:50:51.565623+00:00 snapshot comparison
+uci_metro_interstate valid rows=48204 sha256=b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768
+open_meteo_historical valid rows=72 sha256=3d333bcb58a96b7514c821eb1fde392cbf3eb0a2fef9acf7fa04b5d74f505322
+nyc_tlc_trips valid rows=2964624 sha256=c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510
+kitti_object_detection blocked rows=0 sha256=UNKNOWN
+Replay also records the gzip member byte size. Both evidence sets contain the required files.
+snapshot comparison exit=0

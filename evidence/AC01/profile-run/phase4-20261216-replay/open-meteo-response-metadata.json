@@ -1,0 +1,71 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "utc": "2026-12-16T13:44:45.593784Z",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "parameters": {
+        "latitude": 44.95,
+        "longitude": -93.15,
+        "start_date": "2018-06-01",
+        "end_date": "2018-06-03",
+        "timezone": "GMT",
+        "models": "era5_land",
+        "hourly": "temperature_2m,precipitation"
+      },
+      "http_status": 200,
+      "final_url": "https://archive-api.open-meteo.com/v1/archive?latitude=44.95&longitude=-93.15&start_date=2018-06-01&end_date=2018-06-03&timezone=GMT&models=era5_land&hourly=temperature_2m%2Cprecipitation",
+      "headers": {
+        "Date": "Wed, 16 Dec 2026 13:44:47 GMT",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Encoding": "deflate"
+      },
+      "retrieval_utc": "2026-12-16T13:44:49.162857Z"
+    }
+  ],
+  "error": null,
+  "row_count": 72,
+  "schema": [
+    {
+      "field": "time",
+      "type": "ISO8601 hour",
+      "unit": "iso8601",
+      "null_count": 0,
+      "min": "2018-06-01T00:00",
+      "max": "2018-06-03T23:00"
+    },
+    {
+      "field": "temperature_2m",
+      "type": "number",
+      "unit": "°C",
+      "null_count": 0,
+      "min": 14.8,
+      "max": 27.3
+    },
+    {
+      "field": "precipitation",
+      "type": "number",
+      "unit": "mm",
+      "null_count": 72,
+      "min": null,
+      "max": null
+    }
+  ],
+  "response_metadata": {
+    "latitude": 45.0,
+    "longitude": -93.1,
+    "generationtime_ms": 0.0928640365600586,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 283.0,
+    "hourly_units": {
+      "time": "iso8601",
+      "temperature_2m": "°C",
+      "precipitation": "mm"
+    }
+  },
+  "model_requested": "era5_land",
+  "category": "Historical reanalysis",
+  "logical_sha256": "7c4fe3bd6ef8afc3c3221c71eea5de61e2194dfa3b7581b4af3b976499a3d18a"
+}

@@ -1,0 +1,10 @@
+Phase 2 lock preservation check, 2026-12-14
+Exact reference matches compose.yaml and docs/versions.md:
+docker.io/apache/spark:3.5.8-scala2.12-java17-python3-ubuntu@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e
+
+Get-FileHash -LiteralPath compose.yaml,requirements.lock.txt -Algorithm SHA256
+compose.yaml          08108A67AD2761EBDDC7BF8A3DA5175916CF56E4F9037173ACA1948CD52DDF53
+requirements.lock.txt 338C23C1FAA1B087DC0A6E4F0EABCD448181D6B478B103ED9965CE26EE720056
+
+Both hashes match the final scaffold-validation snapshot. The recorded 11 passing unit tests, lint, Compose syntax and platform command checks remain applicable. They were not rerun as this task was confined to the Spark version gate.
+

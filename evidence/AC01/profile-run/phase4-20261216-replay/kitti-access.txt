@@ -1,0 +1,28 @@
+{
+  "source_name": "kitti_object_detection",
+  "source_type": "image_directory",
+  "official_url": "https://www.cvlibs.net/datasets/kitti/eval_object.php",
+  "data_url_or_endpoint": "https://www.cvlibs.net/datasets/kitti/user_login.php",
+  "source_version": "Object Detection Evaluation 2012 training split",
+  "period_or_query_window": "UNKNOWN",
+  "retrieval_utc": "UNKNOWN",
+  "local_path": "data/local/profile/kitti/training",
+  "file_size_bytes": "UNKNOWN",
+  "raw_sha256": "UNKNOWN",
+  "logical_row_count": 0,
+  "file_count": 0,
+  "schema_fingerprint": "b2c0bb55d978268647c4880bd8c0971b4644f033faf82d2f4deea113610b4a1c",
+  "license_reference": "https://www.cvlibs.net/datasets/kitti/#copyright",
+  "redistribution_status": false,
+  "timezone_status": "not_applicable",
+  "geographic_scope": "Karlsruhe area, rural roads and highways at benchmark level.",
+  "business_grain": "One image manifest row per training split image ID.",
+  "candidate_business_key": "Benchmark release, split and image stem.",
+  "limitations": [
+    "Requires user-provided authorized files or instructor approval for an equivalent."
+  ],
+  "acquisition_attempts": [],
+  "request_parameters": {},
+  "status": "blocked",
+  "profile_run_id": "phase4-20261216-replay"
+}

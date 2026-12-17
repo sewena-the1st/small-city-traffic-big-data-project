@@ -1,0 +1,29 @@
+{
+  "row_count": 2964624,
+  "row_groups": 3,
+  "min_timestamps": {
+    "tpep_pickup_datetime": "2002-12-31 22:59:39",
+    "tpep_dropoff_datetime": "2002-12-31 23:05:41"
+  },
+  "max_timestamps": {
+    "tpep_pickup_datetime": "2024-02-01 00:01:15",
+    "tpep_dropoff_datetime": "2024-02-02 13:56:52"
+  },
+  "anomalies": {
+    "pickup_outside_month": 18,
+    "missing_or_nonpositive_duration": 870,
+    "negative_distance": 0,
+    "negative_fare": 37448
+  },
+  "exact_duplicates": 0,
+  "distinct_payloads": 2964624,
+  "conservative_distinct": 2963736,
+  "identity_required": [
+    "VendorID",
+    "tpep_pickup_datetime",
+    "tpep_dropoff_datetime",
+    "PULocationID",
+    "DOLocationID"
+  ],
+  "audit_method": "PyArrow streamed batches; canonical ordered tuple SHA-256 distinct"
+}

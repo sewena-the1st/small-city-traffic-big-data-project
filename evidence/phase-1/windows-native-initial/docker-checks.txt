@@ -1,0 +1,19 @@
+Windows-native Phase 1 Docker evidence, 2026-12-14
+
+docker version — exit 0.
+Client Docker Engine Community 29.10.1, windows/amd64.
+Server Docker Desktop 4.102.0 (247973), Engine 29.10.1, linux/amd64.
+docker compose version — exit 0, v5.8.1.
+docker context show — exit 0, desktop-linux.
+docker info --format '{{json .}}' — exit 0. Selected fields OperatingSystem=Docker Desktop, OSType=linux, Architecture=x86_64, ServerVersion=29.10.1, NCPU=16, MemTotal=8231190528, Driver=overlayfs.
+docker info --format '{{.OSType}}' — exit 0, linux.
+docker system df — exit 0 before smoke, images 0B, containers 0B, local volumes 0B, build cache 0B.
+docker run --rm hello-world — exit 0.
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+Digest: sha256:8c1bdbe92e92a6c632bd8ece95b3547a40c7607df1e44fd91f649a030a4abdd1
+Status: Downloaded newer image for hello-world:latest
+Hello from Docker!
+
+Only the permitted smoke image was pulled and used. No project Compose stack was started.
+

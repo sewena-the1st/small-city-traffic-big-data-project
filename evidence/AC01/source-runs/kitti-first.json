@@ -1,0 +1,26 @@
+{
+  "run_id": "kitti-first",
+  "source_id": "kitti",
+  "origin_url": "https://www.cvlibs.net/datasets/kitti/eval_object.php",
+  "request_parameters": {},
+  "started_at_utc": "2026-12-16T14:19:29.011065Z",
+  "source_version": "Object Detection Evaluation 2012 training split",
+  "format": "image_manifest",
+  "states": [
+    {
+      "state": "DISCOVERED",
+      "utc": "2026-12-16T14:19:29.011065Z"
+    },
+    {
+      "state": "DOWNLOADING",
+      "utc": "2026-12-16T14:19:29.024721Z"
+    },
+    {
+      "state": "FAILED",
+      "utc": "2026-12-16T14:19:29.040536Z"
+    }
+  ],
+  "transport_attempts": [],
+  "final_status": "PENDING_USER_ACCESS",
+  "error": "No verified authorized image and label pairs"
+}

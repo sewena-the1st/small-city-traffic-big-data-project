@@ -1,0 +1,16 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:30:08.2605173+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Selected datanode1 from current fixture replica locations.
+[2026-12-16T13:30:08.2620581+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage stop datanode1
+[2026-12-16T13:30:10.8030070+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+ Container smart-city-data-platform-datanode1-1 Stopping 
+ Container smart-city-data-platform-datanode1-1 Stopped 
+[2026-12-16T13:31:11.1585857+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=approved_reader hadoop-client hdfs dfs -get /data/bronze/_storage_test/phase3-163c3cffa6c949519d21812c9b8b98b7/multi-block-test.bin /phase3-test/phase3-163c3cffa6c949519d21812c9b8b98b7-during-outage-717ad2c5e7be4442a0ed26367ede699d.bin
+[2026-12-16T13:31:14.5444459+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:31:14.6449297+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+Get-FileHash -Algorithm SHA256 source=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745 downloaded=A1FEACF0D812BA4D0B0E463ED45BBD583CEA1DE55C54693116754B30B5794745 stage=during-outage

@@ -1,0 +1,88 @@
+{
+  "hadoop": {
+    "repo": "apache/hadoop",
+    "tag": "3.4.2",
+    "platform": "linux/amd64",
+    "platform_digest": "sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635",
+    "tag_manifest_digest": "sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635",
+    "entrypoint": [
+      "/usr/local/bin/dumb-init",
+      "--",
+      "/opt/starter.sh"
+    ],
+    "cmd": null,
+    "workdir": "/opt/hadoop",
+    "user": "hadoop"
+  },
+  "spark": {
+    "repo": "apache/spark",
+    "tag": "3.5.8-scala2.12-java17-python3-ubuntu",
+    "platform": "linux/amd64",
+    "platform_digest": "sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e",
+    "tag_manifest_digest": "sha256:dbe5f3b3926b01fa0b818ae8463c2994bfd2945d8db96d2337e23dc62d6fa73d",
+    "entrypoint": [
+      "/opt/entrypoint.sh"
+    ],
+    "cmd": null,
+    "workdir": "/opt/spark/work-dir",
+    "user": "spark"
+  },
+  "kafka": {
+    "repo": "apache/kafka",
+    "tag": "3.9.2",
+    "platform": "linux/amd64",
+    "platform_digest": "sha256:f5f8605794dce59d1d566f63667682771c2fec9e96088b0d6a5ef0f8476dd4b2",
+    "tag_manifest_digest": "sha256:05b4616e0702ef2729327705d54ad6b50ea70b271c4b730fabd2320789fb7b02",
+    "entrypoint": [
+      "/__cacert_entrypoint.sh"
+    ],
+    "cmd": [
+      "/etc/kafka/docker/run"
+    ],
+    "workdir": "/",
+    "user": "appuser"
+  },
+  "flink": {
+    "repo": "library/flink",
+    "tag": "1.20.3-scala_2.12-java17",
+    "platform": "linux/amd64",
+    "platform_digest": "sha256:1d9abf0e8338f0dbb8d5a41a6cddb152779d17b7568845e03ea576f571fd0c05",
+    "tag_manifest_digest": "sha256:6a2b771c073b523e43d72b46e338ce6cef25e969965444f6afe1b0bb15fa9772",
+    "entrypoint": [
+      "/docker-entrypoint.sh"
+    ],
+    "cmd": [
+      "help"
+    ],
+    "workdir": "/opt/flink",
+    "user": null
+  },
+  "python": {
+    "repo": "library/python",
+    "tag": "3.12.12-slim-bookworm",
+    "platform": "linux/amd64",
+    "platform_digest": "sha256:2986c55feb36e6cae00fa1fefb454283e4b33f35e75ff8bdd123b134130be301",
+    "tag_manifest_digest": "sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+    "entrypoint": null,
+    "cmd": [
+      "python3"
+    ],
+    "workdir": null,
+    "user": null
+  },
+  "jdk": {
+    "repo": "library/eclipse-temurin",
+    "tag": "17.0.17_10-jdk-jammy",
+    "platform": "linux/amd64",
+    "platform_digest": "sha256:1a81c5a86757bc34a0caa6d9e2431da55a5130c25d1ec601b514a817fab7d490",
+    "tag_manifest_digest": "sha256:73c73439d25b953b34e0065172ad8ce01bea5bc8fc25158f0eeecb4c06d14fed",
+    "entrypoint": [
+      "/__cacert_entrypoint.sh"
+    ],
+    "cmd": [
+      "jshell"
+    ],
+    "workdir": null,
+    "user": null
+  }
+}

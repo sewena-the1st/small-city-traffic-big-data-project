@@ -1,0 +1,20 @@
+source: kitti_object_detection
+official_url: https://www.cvlibs.net/datasets/kitti/eval_object.php
+terms_url: https://www.cvlibs.net/datasets/kitti/#copyright
+status: BLOCKED
+access_action: PENDING_USER_ACCESS
+authorization: pending
+controlled_root: data/restricted/kitti
+controlled_root_present: false
+image_count: 0
+label_count: 0
+paired_count: 0
+manifest_row_count: 0
+equivalent_approval_status: not_requested
+equivalent_action_if_needed: PENDING_INSTRUCTOR_APPROVAL
+approval_evidence: null
+blocker: No authorized KITTI training images or labels supplied and no written equivalent approval.
+profile_run_id: kitti-access-20261216
+profile_exit_code: 2
+ac01_status: PENDING_PHASE_5
+

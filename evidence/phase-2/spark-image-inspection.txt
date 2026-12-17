@@ -1,0 +1,12 @@
+Phase 2 Spark image metadata follow-up, 2026-12-14
+
+The official registry returned the exact Linux AMD64 manifest and image config. The upstream Dockerfiles show the Spark 3.5.8 Hadoop 3 distribution on Temurin Java 17 Jammy and installation of the distribution python3 package. The default Python family is 3.10. Spark's 3.5.8 parent POM declares Hadoop client 3.3.4.
+
+An attempt to inspect Python package metadata from the immutable Python installation layer failed with DNS getaddrinfo error 11001 before a complete layer could be verified. Identified layer: sha256:b8e54a2dd4690e560e58cba2533363c3229ab0400f8ba2c2f14bec8db36b672e, 113702127 compressed bytes.
+
+COMMAND docker pull --platform linux/amd64 docker.io/apache/spark:3.5.8-scala2.12-java17-python3-ubuntu@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e
+EXIT 1
+Error response from daemon: failed to resolve reference "docker.io/apache/spark@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e": failed to do request: Head "https://registry-1.docker.io/v2/apache/spark/manifests/sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e": dialing registry-1.docker.io:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: no such host
+
+No Spark container ran. The pinned image metadata is verified, but its exact Python package revision remains unverified. Retry a metadata inspection when Docker Desktop can reach the registry.
+

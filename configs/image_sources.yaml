@@ -1,0 +1,28 @@
+schema_version: 1
+image_sources:
+  kitti_object_detection:
+    status: blocked
+    official_url: https://www.cvlibs.net/datasets/kitti/eval_object.php
+    license_reference: https://www.cvlibs.net/datasets/kitti/#copyright
+    controlled_root: data/restricted/kitti
+    image_root: data/restricted/kitti/images
+    label_root: data/restricted/kitti/labels
+    split: training
+    image_formats: {".png": PNG}
+    label_extension: .txt
+    authorization:
+      source: official_registration
+      status: pending
+      credentials_stored_in_repository: false
+    redistribution:
+      repository_images: forbidden
+      public_dashboard_images: forbidden
+      manifest_allowed: pending
+    profile: {image_count: 0, label_count: 0, paired_count: 0, status: blocked}
+    equivalent:
+      approval_status: not_requested
+      source: null
+      official_url: null
+      license: null
+      approval_evidence: null
+

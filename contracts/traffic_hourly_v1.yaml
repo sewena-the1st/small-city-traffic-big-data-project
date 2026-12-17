@@ -1,0 +1,23 @@
+product: traffic_hourly_v1
+schema_version: 1
+status: PROPOSED
+source: uci-traffic
+licence_status: PENDING_PROFILE_OR_APPROVAL
+grain: one observed hour per source and observation point/direction
+unique_key: [source_id, observation_id, direction, event_hour_utc]
+fields:
+  source_id: string
+  observation_id: string
+  direction: string
+  event_hour_utc: timestamp_utc
+  original_timezone: string
+  volume_vehicles: int64
+time_semantics: UTC with upstream interpretation recorded in release manifest
+units: vehicle counts in vehicles, image sizes in bytes, timestamps UTC, metric unit reported per row
+producer: Spark normalisation and documented hourly aggregation
+quality_rule: "unique key and nonnegative volume"
+storage_format: parquet
+location_template: /data/products/traffic_hourly_v1/R1/<run_id>/
+access: read via the approved product path and R1 manifest
+required_release_metadata: [lineage, temporal_coverage, spatial_coverage, row_count, bytes, quality_summary, known_limitations, readback]
+release_metadata_status: PENDING_EXECUTION

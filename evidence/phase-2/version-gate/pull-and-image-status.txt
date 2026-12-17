@@ -1,0 +1,56 @@
+Phase 2 pinned Spark image — two pull attempts, 2026-12-14
+
+Locked reference: docker.io/apache/spark:3.5.8-scala2.12-java17-python3-ubuntu@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e
+The verified host engine reports Linux AMD64. The previous registry manifest lookup associated this digest with Linux AMD64. A completed local pull and image architecture probe are still pending. Signed content URL query fields are redacted.
+
+Attempt 1 — Registry manifest reached. Layer retrieval failed resolving the CloudFront content host.
+
+COMMAND docker pull docker.io/apache/spark:3.5.8-scala2.12-java17-python3-ubuntu@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e
+docker.io/apache/spark@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e: Pulling from apache/spark
+b8e54a2dd469: Pulling fs layer
+227b76b41c25: Pulling fs layer
+a70ee470d498: Pulling fs layer
+63d894e886b8: Pulling fs layer
+4a0ede50ffae: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+589743ef81c8: Pulling fs layer
+9d50b0d225f9: Pulling fs layer
+80553c38e3ba: Pulling fs layer
+48c61470d3ca: Pulling fs layer
+6f4ebca3e823: Pulling fs layer
+failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/registry-v2/docker/registry/v2/blobs/sha256/b8/b8e54a2dd4690e560e58cba2533363c3229ab0400f8ba2c2f14bec8db36b672e/data?<signed-query-redacted>": dialing production.cloudfront.docker.com:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to production.cloudfront.docker.com:443: dial tcp: lookup production.cloudfront.docker.com: getaddrinfow: The requested name is valid, but no data of the requested type was found.
+EXIT 1
+
+Attempt 2 — Several layers downloaded. Retrieval of the same Python installation layer failed resolving the Registry host.
+
+COMMAND docker pull docker.io/apache/spark:3.5.8-scala2.12-java17-python3-ubuntu@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e
+docker.io/apache/spark@sha256:541b2112c59fadc44639620d77644a2a0131738ec1e7262da56f3c3137d9686e: Pulling from apache/spark
+227b76b41c25: Pulling fs layer
+589743ef81c8: Pulling fs layer
+6f4ebca3e823: Pulling fs layer
+a70ee470d498: Pulling fs layer
+b8e54a2dd469: Pulling fs layer
+9d50b0d225f9: Pulling fs layer
+48c61470d3ca: Pulling fs layer
+80553c38e3ba: Pulling fs layer
+63d894e886b8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4a0ede50ffae: Pulling fs layer
+589743ef81c8: Download complete
+a70ee470d498: Download complete
+9d50b0d225f9: Download complete
+63d894e886b8: Download complete
+6f4ebca3e823: Download complete
+6f4ebca3e823: Pull complete
+48c61470d3ca: Download complete
+failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://registry-1.docker.io/v2/apache/spark/blobs/sha256:b8e54a2dd4690e560e58cba2533363c3229ab0400f8ba2c2f14bec8db36b672e": dialing registry-1.docker.io:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to registry-1.docker.io:443: dial tcp: lookup registry-1.docker.io: getaddrinfow: The requested name is valid, but no data of the requested type was found.
+EXIT 1
+
+Both pulls exited 1. Docker Desktop reported taking a direct route without an HTTPS proxy for the failed requests. Windows separately resolved both hosts and connected to TCP 443. Current Docker Desktop DNS or approved routing remains the blocker. Some image layers were downloaded during the retry. No complete image was verified.
+
+docker image inspect (architecture and RepoDigests): not run, no exit code.
+docker run --rm --entrypoint python3 --version: not run, no exit code.
+docker run --rm --entrypoint python3 with sys.version and sys.executable: not run, no exit code.
+Spark RELEASE, core JAR and PySpark archive version comparison: not run.
+No interpreter container, project service, Compose stack, volume cleanup or dataset download was performed.
+

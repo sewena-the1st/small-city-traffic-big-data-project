@@ -1,0 +1,93 @@
+Phase 2 final validation, 2026-12-14, Windows PowerShell 5.1.
+venv and clean-install results are in dependency-install.txt. Image manifest and Maven metadata checks are separate evidence files.
+
+Earlier verification caught one Ruff line-length violation and an audit false positive on its own Python constant. The latter was corrected by limiting simple credential-field patterns to config files while retaining high-confidence credential signatures across Git-visible text. The following is the full rerun.
+
+COMMAND docker compose config --quiet
+EXIT 0
+COMMAND .\.venv\Scripts\python.exe -m pip check
+No broken requirements found.
+EXIT 0
+COMMAND .\.venv\Scripts\python.exe -m pytest --collect-only -q
+tests/unit/test_config_loader.py::test_valid_configuration_is_immutable
+tests/unit/test_config_loader.py::test_invalid_configuration[environment.yaml-keys0-None-missing required keys: platform]
+tests/unit/test_config_loader.py::test_invalid_configuration[ports.yaml-keys1-65536-integer port]
+tests/unit/test_config_loader.py::test_invalid_configuration[ports.yaml-keys2-True-integer port]
+tests/unit/test_config_loader.py::test_invalid_configuration[environment.yaml-keys3-4-hdfs.replication]
+tests/unit/test_config_loader.py::test_invalid_configuration[environment.yaml-keys4-0-hdfs.replication]
+tests/unit/test_config_loader.py::test_invalid_configuration[ports.yaml-keys5-0.0.0.0-loopback]
+tests/unit/test_config_loader.py::test_invalid_configuration[environment.yaml-keys6-True-unknown keys: unused]
+tests/unit/test_config_loader.py::test_invalid_configuration[ports.yaml-keys7-True-unknown keys: unused]
+tests/unit/test_config_loader.py::test_invalid_configuration[environment.yaml-keys8-value8-invalid service name]
+tests/unit/test_config_loader.py::test_duplicate_yaml_keys_are_rejected
+
+11 tests collected in 0.07s
+EXIT 0
+COMMAND .\.venv\Scripts\python.exe -m pytest -q tests/unit
+...........                                                              [100%]
+11 passed in 0.23s
+EXIT 0
+COMMAND .\.venv\Scripts\python.exe -m ruff check src tests scripts
+All checks passed!
+EXIT 0
+COMMAND .\scripts\platform.ps1 doctor
+Docker Compose version v5.8.1
+Python 3.12.10
+git version 2.56.1.windows.2
+Phase 2 configuration audit: verified
+Phase 2 doctor verified.
+EXIT 0
+COMMAND .\scripts\platform.ps1 config
+Phase 2 configuration validate: verified
+Phase 2 configuration resolved: verified
+Phase 2 config verified.
+EXIT 0
+COMMAND .\scripts\platform.ps1 audit
+Phase 2 configuration audit: verified
+Phase 2 audit verified.
+EXIT 0
+COMMAND .\scripts\platform.ps1 up
+'up' is unavailable in Phase 2. Implement and verify it in Phase 3 and later.
+EXIT 2
+COMMAND .\scripts\platform.ps1 ingest
+'ingest' is unavailable in Phase 2. Implement and verify it in Phase 5.
+EXIT 2
+COMMAND .\scripts\platform.ps1 batch
+'batch' is unavailable in Phase 2. Implement and verify it in Phase 7.
+EXIT 2
+COMMAND .\scripts\platform.ps1 benchmark
+'benchmark' is unavailable in Phase 2. Implement and verify it in Phase 8.
+EXIT 2
+COMMAND .\scripts\platform.ps1 replay
+'replay' is unavailable in Phase 2. Implement and verify it in Phase 9.
+EXIT 2
+COMMAND .\scripts\platform.ps1 stream
+'stream' is unavailable in Phase 2. Implement and verify it in Phase 10.
+EXIT 2
+COMMAND .\scripts\platform.ps1 test-recovery
+'test-recovery' is unavailable in Phase 2. Implement and verify it in Phase 13.
+EXIT 2
+COMMAND .\scripts\platform.ps1 publish
+'publish' is unavailable in Phase 2. Implement and verify it in Phase 11.
+EXIT 2
+COMMAND .\scripts\platform.ps1 verify
+'verify' is unavailable in Phase 2. Implement and verify it in Phase 11.
+EXIT 2
+COMMAND .\scripts\platform.ps1 dashboard
+'dashboard' is unavailable in Phase 2. Implement and verify it in Phase 12.
+EXIT 2
+COMMAND .\scripts\platform.ps1 evidence
+'evidence' is unavailable in Phase 2. Implement and verify it in Phase 14.
+EXIT 2
+COMMAND .\scripts\platform.ps1 stop
+'stop' is unavailable in Phase 2. Implement and verify it in Phase 3 and later.
+EXIT 2
+COMMAND docker ps -a --filter label=com.docker.compose.project=smart-city-data-platform --format {{.Names}}
+EXIT 0
+COMMAND Get-ChildItem data -Recurse -File
+.\data\local\.gitkeep
+.\data\manifests\.gitkeep
+.\data\restricted\.gitkeep
+EXIT 0
+
+Final documentation check: exit 0. Verified 39 scaffold and evidence paths, links, 44 exact hashed pins, redaction, BLOCKED phase status and unstaged Git main.

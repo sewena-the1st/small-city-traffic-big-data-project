@@ -1,0 +1,47 @@
+{
+  "source_name": "nyc_tlc_trips",
+  "source_type": "parquet",
+  "official_url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "data_url_or_endpoint": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "source_version": "Yellow Taxi 2024-01",
+  "period_or_query_window": "January 2024 nominal release month, with observed timestamp bounds reported separately.",
+  "retrieval_utc": "UNKNOWN",
+  "local_path": "UNKNOWN",
+  "file_size_bytes": "UNKNOWN",
+  "raw_sha256": "UNKNOWN",
+  "logical_row_count": "UNKNOWN",
+  "file_count": "UNKNOWN",
+  "schema_fingerprint": "UNKNOWN",
+  "license_reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "redistribution_status": "UNKNOWN",
+  "timezone_status": "UNKNOWN",
+  "geographic_scope": "NYC taxi zones and codes, not GPS coordinates.",
+  "business_grain": "One submitted Yellow Taxi trip record.",
+  "candidate_business_key": "Complete source field tuple among rows with vendor, both timestamp and both location IDs. Identical payloads collapse conservatively and may represent separate trips.",
+  "limitations": [
+    "No guaranteed unique trip ID.",
+    "No timezone offset in documented datetime fields.",
+    "Out-of-period and invalid source records must be preserved for quality assessment."
+  ],
+  "acquisition_attempts": [
+    {
+      "attempt": 1,
+      "utc": "2026-12-16T13:41:26.566633Z",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "parameters": {},
+      "http_status": 200,
+      "final_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "headers": {
+        "Content-Type": "binary/octet-stream",
+        "Content-Length": "49961641",
+        "Last-Modified": "Thu, 21 Mar 2024 15:35:44 GMT",
+        "Date": "Tue, 15 Dec 2026 14:01:49 GMT",
+        "ETag": "\"d6ebae95a45f284994e283e2df97c06f-3\""
+      }
+    }
+  ],
+  "request_parameters": {},
+  "status": "malformed",
+  "error": "Unexpected Content-Type 'binary/octet-stream'",
+  "profile_run_id": "phase4-20261216-initial"
+}

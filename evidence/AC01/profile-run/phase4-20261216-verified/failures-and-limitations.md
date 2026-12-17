@@ -1,0 +1,1 @@
+﻿The direct TLC transfer was cancelled after the same official file completed through version-checked ranges in phase4-20261216-final. It left 20971520 partial bytes in ignored local storage. No Parquet row count or archive digest was produced for this run.

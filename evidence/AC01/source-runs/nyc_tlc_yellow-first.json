@@ -1,0 +1,100 @@
+{
+  "run_id": "nyc_tlc_yellow-first",
+  "source_id": "nyc_tlc_yellow",
+  "origin_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "request_parameters": {},
+  "started_at_utc": "2026-12-16T14:19:29.008782Z",
+  "source_version": "Yellow Taxi 2024-01",
+  "format": "parquet",
+  "states": [
+    {
+      "state": "DISCOVERED",
+      "utc": "2026-12-16T14:19:29.009780Z"
+    },
+    {
+      "state": "DOWNLOADING",
+      "utc": "2026-12-16T14:19:29.021720Z"
+    },
+    {
+      "state": "DOWNLOADED_TEMPORARY",
+      "utc": "2026-12-16T14:19:29.388787Z"
+    },
+    {
+      "state": "RESPONSE_VALIDATED",
+      "utc": "2026-12-16T14:19:29.388787Z"
+    },
+    {
+      "state": "HASHED",
+      "utc": "2026-12-16T14:19:29.388787Z"
+    },
+    {
+      "state": "FORMAT_VALIDATED",
+      "utc": "2026-12-16T14:21:00.345424Z"
+    },
+    {
+      "state": "RE_READ_VERIFIED",
+      "utc": "2026-12-16T14:21:00.345424Z"
+    },
+    {
+      "state": "MANIFEST_PREPARED",
+      "utc": "2026-12-16T14:21:00.367334Z"
+    },
+    {
+      "state": "ATOMIC_COMMIT",
+      "utc": "2026-12-16T14:21:56.842465Z"
+    },
+    {
+      "state": "VERIFIED",
+      "utc": "2026-12-16T14:21:56.842465Z"
+    }
+  ],
+  "transport_attempts": [
+    {
+      "timestamp_utc": "2026-12-16T14:19:29.022719Z",
+      "status_code": null,
+      "elapsed_seconds": 0.36,
+      "bytes_received": 49961641,
+      "error_class": null
+    }
+  ],
+  "acquisition_mode": "verified_phase4_official_retrieval",
+  "received_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "temporary_reread_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "logical_record_count": 2964624,
+  "distinct_business_key_count": 2963736,
+  "byte_size": 49961641,
+  "retrieved_at_utc": "2026-12-16T13:46:32.254062Z",
+  "anomalies": {
+    "row_groups": 3,
+    "min_timestamps": {
+      "tpep_pickup_datetime": "2002-12-31 22:59:39",
+      "tpep_dropoff_datetime": "2002-12-31 23:05:41"
+    },
+    "max_timestamps": {
+      "tpep_pickup_datetime": "2024-02-01 00:01:15",
+      "tpep_dropoff_datetime": "2024-02-02 13:56:52"
+    },
+    "anomalies": {
+      "pickup_outside_month": 18,
+      "missing_or_nonpositive_duration": 870,
+      "negative_distance": 0,
+      "negative_fare": 37448
+    },
+    "exact_duplicates": 0,
+    "distinct_payloads": 2964624,
+    "identity_required": [
+      "VendorID",
+      "tpep_pickup_datetime",
+      "tpep_dropoff_datetime",
+      "PULocationID",
+      "DOLocationID"
+    ],
+    "audit_method": "PyArrow streamed batches; canonical ordered tuple SHA-256 distinct",
+    "identity_limitation": "Complete source field tuple among rows with vendor, both timestamp and both location IDs. Identical payloads collapse conservatively and may represent separate trips."
+  },
+  "schema_fingerprint": "316f1182c8a230aee66e19af281fbe398e7759825bb4546bfdd6730b448cc792",
+  "backend": "hdfs",
+  "final_status": "COMMITTED",
+  "committed_sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "manifest_path": "hdfs://namenode:8020/data/bronze/nyc_tlc_yellow/snapshot=c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510/manifest.json"
+}

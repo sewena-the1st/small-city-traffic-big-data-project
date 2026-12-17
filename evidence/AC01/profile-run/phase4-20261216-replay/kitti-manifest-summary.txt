@@ -1,0 +1,27 @@
+{
+  "row_count": 0,
+  "schema": [
+    "image_id",
+    "image_path",
+    "label_path",
+    "image_bytes",
+    "image_format",
+    "width",
+    "height",
+    "decodable",
+    "image_sha256",
+    "label_sha256",
+    "label_available",
+    "label_format",
+    "split",
+    "origin"
+  ],
+  "images": 0,
+  "labels": 0,
+  "file_count": 0,
+  "usable_pairs": 0,
+  "missing_images": [],
+  "missing_labels": [],
+  "status": "blocked",
+  "manifest": []
+}

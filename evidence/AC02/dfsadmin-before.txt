@@ -1,0 +1,364 @@
+﻿[2026-12-16T13:01:25.6452509+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:01:25.8813297+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+service "hadoop-client" is not running
+[2026-12-16T13:01:58.3845847+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:01:58.6090297+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+service "hadoop-client" is not running
+[2026-12-16T13:25:31.5964174+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:25:34.5267100+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057384161280 (2.78 TB)
+DFS Remaining: 3057384087552 (2.78 TB)
+DFS Used: 73728 (72 KB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 6980698112 (6.50 GB)
+DFS Remaining: 1019128098816 (949.14 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:25:32 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 0
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 6980792320 (6.50 GB)
+DFS Remaining: 1019128004608 (949.14 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:25:32 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 0
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 6980812800 (6.50 GB)
+DFS Remaining: 1019127984128 (949.14 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:25:32 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 0
+
+
+[2026-12-16T13:25:34.5498310+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -safemode get
+[2026-12-16T13:25:36.7815442+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is OFF
+[2026-12-16T13:26:06.0574201+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:26:08.2457655+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057384075264 (2.78 TB)
+DFS Remaining: 3057384001536 (2.78 TB)
+DFS Used: 73728 (72 KB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 6980796416 (6.50 GB)
+DFS Remaining: 1019128000512 (949.14 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:26:05 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 0
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 6980796416 (6.50 GB)
+DFS Remaining: 1019128000512 (949.14 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:26:05 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 0
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 24576 (24 KB)
+Non DFS Used: 6980796416 (6.50 GB)
+DFS Remaining: 1019128000512 (949.14 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:26:05 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 0
+
+
+[2026-12-16T13:26:08.2476849+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -safemode get
+[2026-12-16T13:26:10.3573700+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Safe mode is OFF
+[2026-12-16T13:29:55.3708369+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:29:57.8903009+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057370951722 (2.78 TB)
+DFS Remaining: 3057364537344 (2.78 TB)
+DFS Used: 6414378 (6.12 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 2138126 (2.04 MB)
+Non DFS Used: 6985170930 (6.51 GB)
+DFS Remaining: 1019121512448 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:29:56 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 2
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 3194901 (3.05 MB)
+Non DFS Used: 6984114155 (6.50 GB)
+DFS Remaining: 1019121512448 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:29:56 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 3
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 1081351 (1.03 MB)
+Non DFS Used: 6986227705 (6.51 GB)
+DFS Remaining: 1019121512448 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:29:56 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 1
+
+
+[2026-12-16T13:30:06.0982126+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfsadmin -report
+[2026-12-16T13:30:08.2587366+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+Configured Capacity: 3243303530496 (2.95 TB)
+Present Capacity: 3057371017258 (2.78 TB)
+DFS Remaining: 3057364602880 (2.78 TB)
+DFS Used: 6414378 (6.12 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.4:9866 (smart-city-data-platform-datanode3-1.smart-city-data-platform_platform)
+Hostname: datanode3
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 2138126 (2.04 MB)
+Non DFS Used: 6985170930 (6.51 GB)
+DFS Remaining: 1019121512448 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:30:05 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 2
+
+
+Name: 172.18.0.5:9866 (smart-city-data-platform-datanode2-1.smart-city-data-platform_platform)
+Hostname: datanode2
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 3194901 (3.05 MB)
+Non DFS Used: 6984081387 (6.50 GB)
+DFS Remaining: 1019121545216 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:30:05 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 3
+
+
+Name: 172.18.0.6:9866 (smart-city-data-platform-datanode1-1.smart-city-data-platform_platform)
+Hostname: datanode1
+Decommission Status : Normal
+Configured Capacity: 1081101176832 (1006.85 GB)
+DFS Used: 1081351 (1.03 MB)
+Non DFS Used: 6986194937 (6.51 GB)
+DFS Remaining: 1019121545216 (949.13 GB)
+DFS Used%: 0.00%
+DFS Remaining%: 94.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Wed Dec 16 13:30:05 UTC 2026
+Last Block Report: Wed Dec 16 13:25:32 UTC 2026
+Num of Blocks: 1
+
+

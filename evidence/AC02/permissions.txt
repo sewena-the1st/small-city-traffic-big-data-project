@@ -1,0 +1,728 @@
+Initial state: this gate awaits a ready HDFS cluster.
+[2026-12-16T13:26:39.6326319+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/bronze
+[2026-12-16T13:26:41.7749522+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:26:41.7810236+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/bronze
+[2026-12-16T13:26:44.1207790+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:26:44.1238785+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:ingestion:rwx,user:approved_reader:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:ingestion:rwx,default:user:approved_reader:r-x,default:group::---,default:mask::rwx,default:other::--- /data/bronze
+[2026-12-16T13:26:46.6950970+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:26:46.6968286+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/bronze
+[2026-12-16T13:26:48.9273692+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/bronze
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:approved_reader:r-x
+user:ingestion:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:approved_reader:r-x
+default:user:ingestion:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:26:49.0270549+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=approved_reader hadoop-client hdfs dfs -ls /data/bronze
+[2026-12-16T13:26:52.1286653+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:26:52.1326649+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=approved_reader hadoop-client hdfs dfs -mkdir /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:26:54.8229688+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=approved_reader, access=WRITE, inode="/data/bronze":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:26:54.8261813+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/bronze
+[2026-12-16T13:26:56.8853860+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/bronze":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:26:56.8869516+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=ingestion hadoop-client hdfs dfs -mkdir -p /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:26:58.9879552+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:26:58.9913002+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/silver
+[2026-12-16T13:27:01.1192332+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:27:01.1209368+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/silver
+[2026-12-16T13:27:03.2161548+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:03.2182460+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:quality:rwx,user:consumer:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:quality:rwx,default:user:consumer:r-x,default:group::---,default:mask::rwx,default:other::--- /data/silver
+[2026-12-16T13:27:05.4488248+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:05.4509896+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/silver
+[2026-12-16T13:27:07.7490408+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/silver
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:27:07.7520973+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -ls /data/silver
+[2026-12-16T13:27:10.2862074+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:10.2892063+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -mkdir /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:27:12.8096362+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=consumer, access=WRITE, inode="/data/silver":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:27:12.8116366+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/silver
+[2026-12-16T13:27:15.3576921+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/silver":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:27:15.3593575+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=quality hadoop-client hdfs dfs -mkdir -p /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:27:17.5063710+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:17.5089469+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/gold
+[2026-12-16T13:27:19.5740986+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:27:19.5764240+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/gold
+[2026-12-16T13:27:21.8384156+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:21.8406303+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:batch:rwx,user:consumer:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:batch:rwx,default:user:consumer:r-x,default:group::---,default:mask::rwx,default:other::--- /data/gold
+[2026-12-16T13:27:23.8788927+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:23.8810999+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/gold
+[2026-12-16T13:27:26.7295052+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/gold
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:batch:rwx
+user:consumer:r-x
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:batch:rwx
+default:user:consumer:r-x
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:27:26.7358617+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -ls /data/gold
+[2026-12-16T13:27:28.9171007+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:28.9187627+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -mkdir /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:27:31.4298257+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=consumer, access=WRITE, inode="/data/gold":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:27:31.4309027+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/gold
+[2026-12-16T13:27:33.5794009+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/gold":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:27:33.5819756+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=batch hadoop-client hdfs dfs -mkdir -p /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:27:36.2195388+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:36.2227509+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/quarantine
+[2026-12-16T13:27:38.3632198+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:27:38.3652504+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/quarantine
+[2026-12-16T13:27:40.6683450+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:40.6737693+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:quality:rwx,user:platform_operator:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:quality:rwx,default:user:platform_operator:r-x,default:group::---,default:mask::rwx,default:other::--- /data/quarantine
+[2026-12-16T13:27:43.4663335+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:43.4708141+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/quarantine
+[2026-12-16T13:27:46.3424470+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/quarantine
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:27:46.3470009+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=platform_operator hadoop-client hdfs dfs -ls /data/quarantine
+[2026-12-16T13:27:49.0023632+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:49.0054034+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=platform_operator hadoop-client hdfs dfs -mkdir /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:27:51.9198035+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=platform_operator, access=WRITE, inode="/data/quarantine":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:27:51.9224122+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/quarantine
+[2026-12-16T13:27:54.6043336+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/quarantine":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:27:54.6068984+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=quality hadoop-client hdfs dfs -mkdir -p /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:27:57.5439702+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:27:57.5460371+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/rejected
+[2026-12-16T13:28:00.3824663+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:28:00.3854832+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/rejected
+[2026-12-16T13:28:02.9793312+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:02.9813433+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:quality:rwx,user:platform_operator:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:quality:rwx,default:user:platform_operator:r-x,default:group::---,default:mask::rwx,default:other::--- /data/rejected
+[2026-12-16T13:28:05.4316361+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:05.4336348+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/rejected
+[2026-12-16T13:28:07.8656998+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/rejected
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:28:07.8687024+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=platform_operator hadoop-client hdfs dfs -ls /data/rejected
+[2026-12-16T13:28:10.3627424+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:10.3647544+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=platform_operator hadoop-client hdfs dfs -mkdir /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:28:13.2414364+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=platform_operator, access=WRITE, inode="/data/rejected":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:28:13.2453183+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/rejected
+[2026-12-16T13:28:16.4832026+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/rejected":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:28:16.4852184+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=quality hadoop-client hdfs dfs -mkdir -p /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:28:19.1839275+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:19.1869968+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/products
+[2026-12-16T13:28:21.3493708+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:28:21.3509187+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/products
+[2026-12-16T13:28:23.6211944+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:23.6222795+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:publisher:rwx,user:consumer:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:publisher:rwx,default:user:consumer:r-x,default:group::---,default:mask::rwx,default:other::--- /data/products
+[2026-12-16T13:28:26.2622954+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:26.2643002+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/products
+[2026-12-16T13:28:28.5205968+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/products
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:publisher:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:publisher:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:28:28.5227577+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -ls /data/products
+[2026-12-16T13:28:30.7662127+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:30.7684097+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -mkdir /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:28:33.2141599+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=consumer, access=WRITE, inode="/data/products":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:28:33.2162620+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/products
+[2026-12-16T13:28:35.7100890+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/products":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:28:35.7130456+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=publisher hadoop-client hdfs dfs -mkdir -p /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:28:37.8778605+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:37.8801626+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/stream
+[2026-12-16T13:28:40.0949122+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:28:40.1002914+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/stream
+[2026-12-16T13:28:42.5046329+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:42.5066313+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:streaming:rwx,user:consumer:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:streaming:rwx,default:user:consumer:r-x,default:group::---,default:mask::rwx,default:other::--- /data/stream
+[2026-12-16T13:28:44.8373151+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:44.8404190+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/stream
+[2026-12-16T13:28:47.1922302+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/stream
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:streaming:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:streaming:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:28:47.1942358+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -ls /data/stream
+[2026-12-16T13:28:49.4308329+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:49.4329319+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=consumer hadoop-client hdfs dfs -mkdir /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:28:51.7420392+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=consumer, access=WRITE, inode="/data/stream":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:28:51.7450602+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/stream
+[2026-12-16T13:28:54.2214631+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/stream":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:28:54.2231212+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=streaming hadoop-client hdfs dfs -mkdir -p /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:28:56.3817013+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:28:56.3838095+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -test -e /data/checkpoints
+[2026-12-16T13:28:58.4939401+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+
+[2026-12-16T13:28:58.4966064+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -mkdir /data/checkpoints
+[2026-12-16T13:29:00.7707015+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:00.7727061+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -setfacl --set user::rwx,user:streaming:rwx,user:platform_operator:r-x,group::---,mask::rwx,other::---,default:user::rwx,default:user:streaming:rwx,default:user:platform_operator:r-x,default:group::---,default:mask::rwx,default:other::--- /data/checkpoints
+[2026-12-16T13:29:02.8816991+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:02.8833270+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl /data/checkpoints
+[2026-12-16T13:29:05.2033478+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data/checkpoints
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:streaming:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:streaming:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:29:05.2054653+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=platform_operator hadoop-client hdfs dfs -ls /data/checkpoints
+[2026-12-16T13:29:07.3889216+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:07.3905528+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=platform_operator hadoop-client hdfs dfs -mkdir /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7-denied
+[2026-12-16T13:29:09.6507813+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+mkdir: Permission denied: user=platform_operator, access=WRITE, inode="/data/checkpoints":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:29:09.6533049+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=unapproved_reader hadoop-client hdfs dfs -ls /data/checkpoints
+[2026-12-16T13:29:11.8394700+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=1
+ls: Permission denied: user=unapproved_reader, access=READ_EXECUTE, inode="/data/checkpoints":hadoop:supergroup:drwxrwx---
+[2026-12-16T13:29:11.8426725+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T -e HADOOP_USER_NAME=streaming hadoop-client hdfs dfs -mkdir -p /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+[2026-12-16T13:29:14.0655279+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+
+[2026-12-16T13:29:34.3576619+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -getfacl -R /data
+[2026-12-16T13:29:36.6536206+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+# file: /data
+# owner: hadoop
+# group: supergroup
+user::rwx
+group::r-x
+other::r-x
+
+# file: /data/bronze
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:approved_reader:r-x
+user:ingestion:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:approved_reader:r-x
+default:user:ingestion:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: ingestion
+# group: supergroup
+user::rwx
+user:approved_reader:r-x
+user:ingestion:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:approved_reader:r-x
+default:user:ingestion:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/checkpoints
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:streaming:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:streaming:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: streaming
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:streaming:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:streaming:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/gold
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:batch:rwx
+user:consumer:r-x
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:batch:rwx
+default:user:consumer:r-x
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: batch
+# group: supergroup
+user::rwx
+user:batch:rwx
+user:consumer:r-x
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:batch:rwx
+default:user:consumer:r-x
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/products
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:publisher:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:publisher:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: publisher
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:publisher:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:publisher:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/quarantine
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: quality
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/rejected
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: quality
+# group: supergroup
+user::rwx
+user:platform_operator:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:platform_operator:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/silver
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: quality
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:quality:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:quality:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/stream
+# owner: hadoop
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:streaming:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:streaming:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+# file: /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+# owner: streaming
+# group: supergroup
+user::rwx
+user:consumer:r-x
+user:streaming:rwx
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:consumer:r-x
+default:user:streaming:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+
+[2026-12-16T13:29:36.6556496+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+docker compose --profile storage exec -T hadoop-client hdfs dfs -ls -R /data
+[2026-12-16T13:29:38.8681193+00:00] run=phase3-163c3cffa6c949519d21812c9b8b98b7 git=unborn HEAD image=docker.io/apache/hadoop:3.4.2@sha256:0f79c18d27a2b15984868a41e245b09c98daa5638b573b4dbd848be650f05635
+exit=0
+drwxrwx---+  - hadoop supergroup          0 2026-12-16 13:26 /data/bronze
+drwxrwx---+  - ingestion supergroup          0 2026-12-16 13:26 /data/bronze/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:29 /data/checkpoints
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:29 /data/checkpoints/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/gold
+drwxrwx---+  - batch     supergroup          0 2026-12-16 13:27 /data/gold/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/products
+drwxrwx---+  - publisher supergroup          0 2026-12-16 13:28 /data/products/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/quarantine
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/quarantine/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/rejected
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:28 /data/rejected/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:27 /data/silver
+drwxrwx---+  - quality   supergroup          0 2026-12-16 13:27 /data/silver/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7
+drwxrwx---+  - hadoop    supergroup          0 2026-12-16 13:28 /data/stream
+drwxrwx---+  - streaming supergroup          0 2026-12-16 13:28 /data/stream/_phase3_writer_phase3-163c3cffa6c949519d21812c9b8b98b7

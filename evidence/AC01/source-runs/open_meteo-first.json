@@ -1,0 +1,104 @@
+{
+  "run_id": "open_meteo-first",
+  "source_id": "open_meteo",
+  "origin_url": "https://archive-api.open-meteo.com/v1/archive",
+  "request_parameters": {
+    "latitude": 44.95,
+    "longitude": -93.15,
+    "start_date": "2018-06-01",
+    "end_date": "2018-06-03",
+    "timezone": "GMT",
+    "models": "era5_land",
+    "hourly": "temperature_2m,precipitation"
+  },
+  "started_at_utc": "2026-12-16T14:19:29.011065Z",
+  "source_version": "archive v1 ERA5-Land query window",
+  "format": "json",
+  "states": [
+    {
+      "state": "DISCOVERED",
+      "utc": "2026-12-16T14:19:29.011065Z"
+    },
+    {
+      "state": "DOWNLOADING",
+      "utc": "2026-12-16T14:19:29.024721Z"
+    },
+    {
+      "state": "DOWNLOADED_TEMPORARY",
+      "utc": "2026-12-16T14:19:38.744798Z"
+    },
+    {
+      "state": "RESPONSE_VALIDATED",
+      "utc": "2026-12-16T14:19:38.744798Z"
+    },
+    {
+      "state": "HASHED",
+      "utc": "2026-12-16T14:19:38.744798Z"
+    },
+    {
+      "state": "FORMAT_VALIDATED",
+      "utc": "2026-12-16T14:19:38.757300Z"
+    },
+    {
+      "state": "RE_READ_VERIFIED",
+      "utc": "2026-12-16T14:19:38.757300Z"
+    },
+    {
+      "state": "MANIFEST_PREPARED",
+      "utc": "2026-12-16T14:19:38.778707Z"
+    },
+    {
+      "state": "ATOMIC_COMMIT",
+      "utc": "2026-12-16T14:20:22.290019Z"
+    },
+    {
+      "state": "VERIFIED",
+      "utc": "2026-12-16T14:20:22.290019Z"
+    }
+  ],
+  "transport_attempts": [
+    {
+      "timestamp_utc": "2026-12-16T14:19:29.024721Z",
+      "status_code": 200,
+      "elapsed_seconds": 9.719,
+      "bytes_received": 2386,
+      "error_class": null
+    }
+  ],
+  "acquisition_mode": "official_https",
+  "received_sha256": "505cca9d63b497430d3ed4e5134561ef37976904b2dfde3c0cb589a62e1328a6",
+  "temporary_reread_sha256": "505cca9d63b497430d3ed4e5134561ef37976904b2dfde3c0cb589a62e1328a6",
+  "logical_record_count": 72,
+  "distinct_business_key_count": 72,
+  "byte_size": 2386,
+  "retrieved_at_utc": "2026-12-16T14:19:38.742565Z",
+  "anomalies": {
+    "response_metadata": {
+      "latitude": 45.0,
+      "longitude": -93.1,
+      "generationtime_ms": 0.11742115020751953,
+      "utc_offset_seconds": 0,
+      "timezone": "GMT",
+      "timezone_abbreviation": "GMT",
+      "elevation": 283.0,
+      "hourly_units": {
+        "time": "iso8601",
+        "temperature_2m": "\u00b0C",
+        "precipitation": "mm"
+      }
+    },
+    "model_requested": "era5_land",
+    "category": "Historical reanalysis",
+    "logical_sha256": "7c4fe3bd6ef8afc3c3221c71eea5de61e2194dfa3b7581b4af3b976499a3d18a",
+    "null_hourly_values": {
+      "time": 0,
+      "temperature_2m": 0,
+      "precipitation": 72
+    }
+  },
+  "schema_fingerprint": "c9175de98645efb69835f953015b49fb20d26e346642630adc3a826dea1c27a5",
+  "backend": "hdfs",
+  "final_status": "COMMITTED",
+  "committed_sha256": "505cca9d63b497430d3ed4e5134561ef37976904b2dfde3c0cb589a62e1328a6",
+  "manifest_path": "hdfs://namenode:8020/data/bronze/open_meteo/snapshot=505cca9d63b497430d3ed4e5134561ef37976904b2dfde3c0cb589a62e1328a6/manifest.json"
+}

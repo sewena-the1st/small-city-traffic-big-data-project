@@ -1,0 +1,215 @@
+schema_version: 1
+joins: []
+scale:
+  functional:
+    source: uci_metro_interstate
+    threshold: 10000
+    rule: real successfully parsed source rows
+  batch:
+    source: nyc_tlc_trips
+    threshold: 1000000
+    rule: exact distinct complete source tuples in selected months after conservative
+      identity eligibility filtering
+  replay:
+    source: uci_metro_interstate
+    threshold: 10000
+    rule: distinct valid source hours subject to timezone approval
+sources:
+  uci_metro_interstate:
+    source_type: file
+    official_url: https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume
+    data_url: https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip
+    source_version: UCI dataset 492 archive
+    license:
+      name: CC BY 4.0
+      source_url: https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume#License
+      redistribution_allowed: true
+      notes: Attribution required.
+    acquisition:
+      method: direct_download
+      retrieval_utc: UNKNOWN
+      request_parameters: {}
+      steps:
+      - Fetch official ZIP via HTTPS
+      - hash ZIP and its CSV gzip member
+      - decompress and profile CSV
+    expected:
+      format: csv
+      business_grain: Reported hourly westbound traffic count with weather descriptions
+        at ATR 301.
+      timezone: UNKNOWN
+      geographic_scope: Westbound I-94 at Minnesota DOT ATR 301 between Minneapolis
+        and Saint Paul.
+      temporal_scope: 2012 through 2018 per UCI.
+    candidate_business_key: Dataset-level ATR 301 and westbound plus original hour
+      is a candidate observation key. Weather rows can repeat an hour.
+    fields:
+    - holiday
+    - temp
+    - rain_1h
+    - snow_1h
+    - clouds_all
+    - weather_main
+    - weather_description
+    - date_time
+    - traffic_volume
+    profiling:
+      status: planned
+      row_count: UNKNOWN
+      raw_sha256: UNKNOWN
+      file_count: UNKNOWN
+    limitations:
+    - UCI describes local CST but does not specify DST or offset handling.
+    - Segment ID and direction columns are absent from the expected schema.
+  open_meteo_historical:
+    source_type: api
+    official_url: https://open-meteo.com/en/docs/historical-weather-api
+    endpoint: https://archive-api.open-meteo.com/v1/archive
+    source_version: archive v1 ERA5-Land query window
+    license:
+      name: CC BY 4.0
+      source_url: https://open-meteo.com/en/terms
+      redistribution_allowed: true
+      notes: Attribute Open-Meteo and relevant providers. Free API access is noncommercial
+        and rate limited.
+    acquisition:
+      method: https_get
+      retrieval_utc: UNKNOWN
+      request_parameters:
+        latitude: 44.95
+        longitude: -93.15
+        start_date: '2018-06-01'
+        end_date: '2018-06-03'
+        timezone: GMT
+        models: era5_land
+        hourly: temperature_2m,precipitation
+      steps:
+      - Request a Twin Cities area ERA5-Land grid cell for three overlapping June
+        2018 days
+      - hash and validate exact JSON response
+    expected:
+      format: json
+      business_grain: One hourly reanalysis grid-cell record per timestamp.
+      timezone: GMT
+      geographic_scope: Twin Cities comparison point and returned model grid cell.
+      temporal_scope: 2018-06-01 to 2018-06-03 inclusive
+    candidate_business_key: Model and returned grid point plus UTC hour within the
+      pinned request.
+    fields:
+    - time
+    - temperature_2m
+    - precipitation
+    profiling:
+      status: planned
+      row_count: UNKNOWN
+      raw_sha256: UNKNOWN
+      file_count: UNKNOWN
+    limitations:
+    - Historical reanalysis rather than station readings.
+    - No verified spatial correspondence with ATR 301.
+  nyc_tlc_trips:
+    source_type: parquet
+    official_url: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+    data_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+    source_version: Yellow Taxi 2024-01
+    license:
+      name: UNKNOWN
+      source_url: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+      redistribution_allowed: UNKNOWN
+      notes: Public download is available. Specific redistribution terms for the Parquet
+        snapshot require confirmation before redistribution.
+    acquisition:
+      method: monthly_parquet_download
+      retrieval_utc: UNKNOWN
+      request_parameters: {}
+      steps:
+      - Select January 2024 Yellow Taxi from TLC official listing
+      - stream the Parquet file and hash it
+      - inspect metadata and stream batches
+    expected:
+      format: parquet
+      business_grain: One submitted Yellow Taxi trip record.
+      timezone: UNKNOWN
+      geographic_scope: NYC taxi zones and codes, not GPS coordinates.
+      temporal_scope: January 2024 nominal release month, with observed timestamp
+        bounds reported separately.
+    candidate_business_key: Complete source field tuple among rows with vendor, both
+      timestamp and both location IDs. Identical payloads collapse conservatively
+      and may represent separate trips.
+    fields:
+    - VendorID
+    - tpep_pickup_datetime
+    - tpep_dropoff_datetime
+    - passenger_count
+    - trip_distance
+    - RatecodeID
+    - store_and_fwd_flag
+    - PULocationID
+    - DOLocationID
+    - payment_type
+    - fare_amount
+    - extra
+    - mta_tax
+    - tip_amount
+    - tolls_amount
+    - improvement_surcharge
+    - total_amount
+    - congestion_surcharge
+    - Airport_fee
+    profiling:
+      status: planned
+      row_count: UNKNOWN
+      raw_sha256: UNKNOWN
+      file_count: UNKNOWN
+    limitations:
+    - No guaranteed unique trip ID.
+    - No timezone offset in documented datetime fields.
+    - Out-of-period and invalid source records must be preserved for quality assessment.
+  kitti_object_detection:
+    source_type: image_directory
+    official_url: https://www.cvlibs.net/datasets/kitti/eval_object.php
+    access_url: https://www.cvlibs.net/datasets/kitti/user_login.php
+    source_version: Object Detection Evaluation 2012 training split
+    license:
+      name: CC BY-NC-SA 3.0
+      source_url: https://www.cvlibs.net/datasets/kitti/#copyright
+      redistribution_allowed: false
+      notes: Attribution
+      noncommercial and share-alike conditions apply. Project permission to redistribute raw bytes is withheld.: null
+    acquisition:
+      method: user_provided_authorized_files
+      retrieval_utc: UNKNOWN
+      request_parameters: {}
+      steps:
+      - Obtain authorized training files via registered access
+      - place image_2 and label_2 in the controlled root
+    expected:
+      format: image_directory_and_labels
+      business_grain: One image manifest row per training split image ID.
+      timezone: not_applicable
+      geographic_scope: Karlsruhe area, rural roads and highways at benchmark level.
+      temporal_scope: UNKNOWN
+    candidate_business_key: Benchmark release, split and image stem.
+    fields:
+    - image_id
+    - image_path
+    - label_path
+    - image_bytes
+    - image_format
+    - width
+    - height
+    - decodable
+    - image_sha256
+    - label_sha256
+    - label_available
+    - label_format
+    - split
+    - origin
+    profiling:
+      status: blocked
+      controlled_root: data/local/profile/kitti/training
+      image_count: 0
+      label_count: 0
+      available_count: 0
+    limitations:
+    - Requires user-provided authorized files or instructor approval for an equivalent.

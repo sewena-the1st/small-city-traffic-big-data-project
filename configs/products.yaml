@@ -1,0 +1,8 @@
+status: PLANNED
+release: R1
+promotion_requires: [quality_report, lineage, contract_validation, independent_readback]
+contracts:
+  traffic_hourly_v1: contracts/traffic_hourly_v1.yaml
+  traffic_features_v1: contracts/traffic_features_v1.yaml
+  road_image_manifest_v1: contracts/road_image_manifest_v1.yaml
+  traffic_window_metrics_v1: contracts/traffic_window_metrics_v1.yaml

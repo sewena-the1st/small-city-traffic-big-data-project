@@ -1,0 +1,42 @@
+{
+  "source_name": "uci_metro_interstate",
+  "source_type": "file",
+  "official_url": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+  "data_url_or_endpoint": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+  "source_version": "UCI dataset 492 archive",
+  "period_or_query_window": "2012 through 2018 per UCI.",
+  "retrieval_utc": "UNKNOWN",
+  "local_path": "UNKNOWN",
+  "file_size_bytes": "UNKNOWN",
+  "raw_sha256": "UNKNOWN",
+  "logical_row_count": "UNKNOWN",
+  "file_count": "UNKNOWN",
+  "schema_fingerprint": "UNKNOWN",
+  "license_reference": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume#License",
+  "redistribution_status": true,
+  "timezone_status": "UNKNOWN",
+  "geographic_scope": "Westbound I-94 at Minnesota DOT ATR 301 between Minneapolis and Saint Paul.",
+  "business_grain": "Reported hourly westbound traffic count with weather descriptions at ATR 301.",
+  "candidate_business_key": "Dataset-level ATR 301 and westbound plus original hour is a candidate observation key. Weather rows can repeat an hour.",
+  "limitations": [
+    "UCI describes local CST but does not specify DST or offset handling.",
+    "Segment ID and direction columns are absent from the expected schema."
+  ],
+  "acquisition_attempts": [
+    {
+      "attempt": 1,
+      "utc": "2026-12-16T13:41:21.240614Z",
+      "url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+      "parameters": {},
+      "http_status": 200,
+      "final_url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+      "headers": {
+        "Date": "Wed, 16 Dec 2026 13:41:21 GMT"
+      }
+    }
+  ],
+  "request_parameters": {},
+  "status": "malformed",
+  "error": "Unexpected Content-Type ''",
+  "profile_run_id": "phase4-20261216-initial"
+}

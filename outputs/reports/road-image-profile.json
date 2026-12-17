@@ -1,0 +1,31 @@
+{
+  "status": "BLOCKED",
+  "image_count": 0,
+  "label_count": 0,
+  "paired_count": 0,
+  "missing_images": [],
+  "missing_labels": [],
+  "errors": [],
+  "blocker": "No recorded authorization to read assets and publish metadata.",
+  "profile_run_id": "kitti-access-20261216",
+  "manifest_row_count": 0,
+  "utc": "2026-12-16T14:07:47.933658+00:00",
+  "manifest_fields": {
+    "image_id": "string",
+    "controlled_image_path": "string",
+    "controlled_label_path": "string_nullable",
+    "file_size_bytes": "int64",
+    "format": "string",
+    "width": "int64",
+    "height": "int64",
+    "image_sha256": "sha256",
+    "label_sha256": "sha256_nullable",
+    "origin": "string",
+    "split": "string",
+    "image_available": "boolean",
+    "label_available": "boolean",
+    "license_reference": "string",
+    "access_status": "string",
+    "profile_run_id": "string"
+  }
+}

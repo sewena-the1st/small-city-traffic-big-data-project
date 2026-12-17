@@ -1,0 +1,33 @@
+{
+  "row_count": 48204,
+  "distinct_valid_hours": 40575,
+  "exact_duplicates": 17,
+  "holiday_values": {
+    "None": 48143,
+    "Columbus Day": 5,
+    "Veterans Day": 5,
+    "Thanksgiving Day": 6,
+    "Christmas Day": 6,
+    "New Years Day": 6,
+    "Washingtons Birthday": 5,
+    "Memorial Day": 5,
+    "Independence Day": 5,
+    "State Fair": 5,
+    "Labor Day": 7,
+    "Martin Luther King Jr Day": 6
+  },
+  "weather_categories": {
+    "Clouds": 15164,
+    "Clear": 13391,
+    "Rain": 5672,
+    "Drizzle": 1821,
+    "Mist": 5950,
+    "Haze": 1360,
+    "Fog": 912,
+    "Thunderstorm": 1034,
+    "Snow": 2876,
+    "Squall": 4,
+    "Smoke": 20
+  },
+  "invalid_timestamp_samples": []
+}

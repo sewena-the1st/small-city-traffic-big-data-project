@@ -1,0 +1,235 @@
+schema_version: 1
+joins: []
+scale:
+  functional:
+    source: uci_metro_interstate
+    threshold: 10000
+    rule: real successfully parsed source rows
+  batch:
+    source: nyc_tlc_trips
+    threshold: 1000000
+    rule: exact distinct complete source tuples in selected months after conservative
+      identity eligibility filtering
+  replay:
+    source: uci_metro_interstate
+    threshold: 10000
+    rule: distinct valid source hours subject to timezone approval
+sources:
+  uci_metro_interstate:
+    source_type: file
+    official_url: https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume
+    data_url: https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip
+    source_version: UCI dataset 492 archive
+    license:
+      name: CC BY 4.0
+      source_url: https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume#License
+      redistribution_allowed: true
+      notes: Attribution required.
+    acquisition:
+      method: direct_download
+      retrieval_utc: '2026-12-16T13:44:44.717680Z'
+      request_parameters: {}
+      steps:
+      - Fetch official ZIP via HTTPS
+      - hash ZIP and its CSV gzip member
+      - decompress and profile CSV
+    expected:
+      format: csv
+      business_grain: Reported hourly westbound traffic count with weather descriptions
+        at ATR 301.
+      timezone: UNKNOWN
+      geographic_scope: Westbound I-94 at Minnesota DOT ATR 301 between Minneapolis
+        and Saint Paul.
+      temporal_scope: 2012 through 2018 per UCI.
+    candidate_business_key: Dataset-level ATR 301 and westbound plus original hour
+      is a candidate observation key. Weather rows can repeat an hour.
+    fields:
+    - holiday
+    - temp
+    - rain_1h
+    - snow_1h
+    - clouds_all
+    - weather_main
+    - weather_description
+    - date_time
+    - traffic_volume
+    profiling:
+      status: valid
+      row_count: 48204
+      raw_sha256: b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768
+      file_count: 1
+      schema_fingerprint: cb987aa0965bc74e95618f6c416495a426a5accab40bd10175728a31a9c18c95
+      local_path: data/local/profile-cache/phase4-20261216-final/metro-interstate.zip
+      profile_run_id: phase4-20261216-final
+      csv_sha256: 749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e
+      gzip_sha256: 0b3679ac15173f79c6dc6c5ef8a0798d806fa5c5d7f05c84a5fa711bd1b05f07
+    limitations:
+    - UCI describes local CST but does not specify DST or offset handling.
+    - Segment ID and direction columns are absent from the expected schema.
+  open_meteo_historical:
+    source_type: api
+    official_url: https://open-meteo.com/en/docs/historical-weather-api
+    endpoint: https://archive-api.open-meteo.com/v1/archive
+    source_version: archive v1 ERA5-Land query window
+    license:
+      name: CC BY 4.0
+      source_url: https://open-meteo.com/en/terms
+      redistribution_allowed: true
+      notes: Attribute Open-Meteo and relevant providers. Free API access is noncommercial
+        and rate limited.
+    acquisition:
+      method: https_get
+      retrieval_utc: '2026-12-16T13:44:49.162857Z'
+      request_parameters:
+        latitude: 44.95
+        longitude: -93.15
+        start_date: '2018-06-01'
+        end_date: '2018-06-03'
+        timezone: GMT
+        models: era5_land
+        hourly: temperature_2m,precipitation
+      steps:
+      - Request a Twin Cities area ERA5-Land grid cell for three overlapping June
+        2018 days
+      - hash and validate exact JSON response
+      response_sha256: 3d333bcb58a96b7514c821eb1fde392cbf3eb0a2fef9acf7fa04b5d74f505322
+    expected:
+      format: json
+      business_grain: One hourly reanalysis grid-cell record per timestamp.
+      timezone: GMT
+      geographic_scope: Twin Cities comparison point and returned model grid cell.
+      temporal_scope: 2018-06-01 to 2018-06-03 inclusive
+    candidate_business_key: Model and returned grid point plus UTC hour within the
+      pinned request.
+    fields:
+    - time
+    - temperature_2m
+    - precipitation
+    profiling:
+      status: valid
+      row_count: 72
+      raw_sha256: 3d333bcb58a96b7514c821eb1fde392cbf3eb0a2fef9acf7fa04b5d74f505322
+      file_count: 1
+      schema_fingerprint: 8dd3904034cb7ca4cf3b8770537f97910e5d58f20e53894ad5d40813977bd1ba
+      local_path: data/local/profile-cache/phase4-20261216-final/archive-response.json
+      profile_run_id: phase4-20261216-final
+      logical_sha256: 7c4fe3bd6ef8afc3c3221c71eea5de61e2194dfa3b7581b4af3b976499a3d18a
+    limitations:
+    - Historical reanalysis rather than station readings.
+    - No verified spatial correspondence with ATR 301.
+  nyc_tlc_trips:
+    source_type: parquet
+    official_url: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+    data_url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+    source_version: Yellow Taxi 2024-01
+    license:
+      name: UNKNOWN
+      source_url: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+      redistribution_allowed: UNKNOWN
+      notes: Public download is available. Specific redistribution terms for the Parquet
+        snapshot require confirmation before redistribution.
+    acquisition:
+      method: monthly_parquet_download
+      retrieval_utc: '2026-12-16T13:46:32.254062Z'
+      request_parameters: {}
+      steps:
+      - Select January 2024 Yellow Taxi from TLC official listing
+      - stream the Parquet file and hash it
+      - inspect metadata and stream batches
+    expected:
+      format: parquet
+      business_grain: One submitted Yellow Taxi trip record.
+      timezone: UNKNOWN
+      geographic_scope: NYC taxi zones and codes, not GPS coordinates.
+      temporal_scope: January 2024 nominal release month, with observed timestamp
+        bounds reported separately.
+    candidate_business_key: Complete source field tuple among rows with vendor, both
+      timestamp and both location IDs. Identical payloads collapse conservatively
+      and may represent separate trips.
+    fields:
+    - VendorID
+    - tpep_pickup_datetime
+    - tpep_dropoff_datetime
+    - passenger_count
+    - trip_distance
+    - RatecodeID
+    - store_and_fwd_flag
+    - PULocationID
+    - DOLocationID
+    - payment_type
+    - fare_amount
+    - extra
+    - mta_tax
+    - tip_amount
+    - tolls_amount
+    - improvement_surcharge
+    - total_amount
+    - congestion_surcharge
+    - Airport_fee
+    profiling:
+      status: valid
+      row_count: 2964624
+      raw_sha256: c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510
+      file_count: 1
+      schema_fingerprint: 9e0abddd1d08b9477d6163a1f409a7f3442df64622b53e30738814430dfe0537
+      local_path: data/local/profile-cache/phase4-20261216-final/yellow-tripdata-2024-01.parquet
+      profile_run_id: phase4-20261216-final
+      distinct_business_records: 2963736
+    limitations:
+    - No guaranteed unique trip ID.
+    - No timezone offset in documented datetime fields.
+    - Out-of-period and invalid source records must be preserved for quality assessment.
+  kitti_object_detection:
+    source_type: image_directory
+    official_url: https://www.cvlibs.net/datasets/kitti/eval_object.php
+    access_url: https://www.cvlibs.net/datasets/kitti/user_login.php
+    source_version: Object Detection Evaluation 2012 training split
+    license:
+      name: CC BY-NC-SA 3.0
+      source_url: https://www.cvlibs.net/datasets/kitti/#copyright
+      redistribution_allowed: false
+      notes: Attribution
+      noncommercial and share-alike conditions apply. Project permission to redistribute raw bytes is withheld.: null
+    acquisition:
+      method: user_provided_authorized_files
+      retrieval_utc: UNKNOWN
+      request_parameters: {}
+      steps:
+      - Obtain authorized training files via registered access
+      - place authorized files under data/restricted/kitti/images and labels
+    expected:
+      format: image_directory_and_labels
+      business_grain: One image manifest row per training split image ID.
+      timezone: not_applicable
+      geographic_scope: Karlsruhe area, rural roads and highways at benchmark level.
+      temporal_scope: UNKNOWN
+    candidate_business_key: Benchmark release, split and image stem.
+    fields:
+    - image_id
+    - image_path
+    - label_path
+    - image_bytes
+    - image_format
+    - width
+    - height
+    - decodable
+    - image_sha256
+    - label_sha256
+    - label_available
+    - label_format
+    - split
+    - origin
+    profiling:
+      status: blocked
+      controlled_root: data/restricted/kitti
+      image_count: 0
+      label_count: 0
+      available_count: 0
+      row_count: 0
+      file_count: 0
+      raw_sha256: UNKNOWN
+      schema_fingerprint: b2c0bb55d978268647c4880bd8c0971b4644f033faf82d2f4deea113610b4a1c
+      local_path: data/restricted/kitti
+      profile_run_id: phase4-20261216-final
+    limitations:
+    - Requires user-provided authorized files or instructor approval for an equivalent.
